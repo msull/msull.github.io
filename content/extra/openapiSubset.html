@@ -1,0 +1,808 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OpenAPI Subset Extractor</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            background-color: #f5f5f5;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        header {
+            background-color: #2c3e50;
+            color: white;
+            padding: 20px 0;
+            margin-bottom: 30px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        header h1 {
+            text-align: center;
+            font-size: 2rem;
+            font-weight: 600;
+        }
+
+        .input-section {
+            background: white;
+            padding: 25px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            margin-bottom: 25px;
+        }
+
+        .input-methods {
+            display: flex;
+            gap: 20px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .input-method {
+            flex: 1;
+            min-width: 200px;
+        }
+
+        .separator {
+            color: #999;
+            font-weight: 500;
+        }
+
+        input[type="text"], input[type="file"] {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #ddd;
+            border-radius: 4px;
+            font-size: 16px;
+            transition: border-color 0.3s;
+        }
+
+        input[type="text"]:focus, input[type="file"]:focus {
+            outline: none;
+            border-color: #3498db;
+        }
+
+        .btn {
+            background-color: #3498db;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: 500;
+            transition: background-color 0.3s;
+        }
+
+        .btn:hover {
+            background-color: #2980b9;
+        }
+
+        .btn:disabled {
+            background-color: #bdc3c7;
+            cursor: not-allowed;
+        }
+
+        .btn-secondary {
+            background-color: #95a5a6;
+        }
+
+        .btn-secondary:hover {
+            background-color: #7f8c8d;
+        }
+
+        .btn-success {
+            background-color: #27ae60;
+        }
+
+        .btn-success:hover {
+            background-color: #229954;
+        }
+
+        .main-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 25px;
+        }
+
+        .panel {
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            padding: 25px;
+            max-height: 70vh;
+            overflow-y: auto;
+        }
+
+        .panel h2 {
+            margin-bottom: 20px;
+            color: #2c3e50;
+            font-size: 1.5rem;
+            border-bottom: 2px solid #ecf0f1;
+            padding-bottom: 10px;
+        }
+
+        .endpoints-list {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .endpoint-group {
+            border: 1px solid #e0e0e0;
+            border-radius: 6px;
+            overflow: hidden;
+        }
+
+        .endpoint-group-header {
+            background-color: #f8f9fa;
+            padding: 12px 16px;
+            font-weight: 600;
+            color: #495057;
+            border-bottom: 1px solid #e0e0e0;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .endpoint-group-header:hover {
+            background-color: #e9ecef;
+        }
+
+        .endpoints {
+            padding: 10px;
+        }
+
+        .endpoint {
+            display: flex;
+            align-items: center;
+            padding: 10px;
+            border-radius: 4px;
+            transition: background-color 0.2s;
+        }
+
+        .endpoint:hover {
+            background-color: #f8f9fa;
+        }
+
+        .endpoint input[type="checkbox"] {
+            margin-right: 12px;
+            width: 18px;
+            height: 18px;
+            cursor: pointer;
+        }
+
+        .endpoint-info {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .method-badge {
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-size: 12px;
+            font-weight: 600;
+            text-transform: uppercase;
+            color: white;
+            min-width: 50px;
+            text-align: center;
+        }
+
+        .method-get { background-color: #61affe; }
+        .method-post { background-color: #49cc90; }
+        .method-put { background-color: #fca130; }
+        .method-delete { background-color: #f93e3e; }
+        .method-patch { background-color: #50e3c2; }
+
+        .endpoint-path {
+            font-family: 'Courier New', monospace;
+            font-size: 14px;
+            color: #2c3e50;
+            word-break: break-all;
+        }
+
+        .endpoint-summary {
+            font-size: 12px;
+            color: #7f8c8d;
+            margin-left: 10px;
+        }
+
+        .action-buttons {
+            display: flex;
+            gap: 10px;
+            margin-top: 20px;
+            padding-top: 20px;
+            border-top: 2px solid #ecf0f1;
+        }
+
+        .selection-info {
+            margin-bottom: 15px;
+            padding: 10px;
+            background-color: #ecf0f1;
+            border-radius: 4px;
+            font-size: 14px;
+        }
+
+        pre {
+            background-color: #f4f4f4;
+            padding: 15px;
+            border-radius: 4px;
+            overflow-x: auto;
+            font-size: 13px;
+            line-height: 1.4;
+            border: 1px solid #ddd;
+        }
+
+        .error {
+            background-color: #fee;
+            color: #c33;
+            padding: 15px;
+            border-radius: 4px;
+            margin-bottom: 20px;
+            border: 1px solid #fcc;
+        }
+
+        .loading {
+            text-align: center;
+            padding: 40px;
+            color: #7f8c8d;
+        }
+
+        .spinner {
+            border: 3px solid #f3f3f3;
+            border-top: 3px solid #3498db;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 20px;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        @media (max-width: 768px) {
+            .main-content {
+                grid-template-columns: 1fr;
+            }
+            
+            .panel {
+                max-height: none;
+            }
+        }
+
+        .tag-filter {
+            margin-bottom: 15px;
+        }
+
+        .tag-filter select {
+            width: 100%;
+            padding: 8px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 14px;
+        }
+
+        .quick-actions {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+
+        .quick-actions button {
+            font-size: 14px;
+            padding: 8px 16px;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <h1>OpenAPI Subset Extractor</h1>
+        </div>
+    </header>
+
+    <div class="container">
+        <div class="input-section">
+            <div class="input-methods">
+                <div class="input-method">
+                    <input type="text" id="urlInput" placeholder="Enter OpenAPI spec URL...">
+                    <button class="btn" style="margin-top: 10px;" onclick="loadFromUrl()">Load from URL</button>
+                </div>
+                <span class="separator">OR</span>
+                <div class="input-method">
+                    <input type="file" id="fileInput" accept=".json,.yaml,.yml">
+                    <button class="btn" style="margin-top: 10px;" onclick="loadFromFile()">Load from File</button>
+                </div>
+            </div>
+        </div>
+
+        <div id="errorContainer"></div>
+
+        <div class="main-content hidden" id="mainContent">
+            <div class="panel">
+                <h2>Available Endpoints</h2>
+                <div class="selection-info" id="selectionInfo">
+                    Select endpoints to include in the subset
+                </div>
+                <div class="tag-filter">
+                    <select id="tagFilter" onchange="filterByTag()">
+                        <option value="">All Tags</option>
+                    </select>
+                </div>
+                <div class="quick-actions">
+                    <button class="btn btn-secondary" onclick="selectAll()">Select All</button>
+                    <button class="btn btn-secondary" onclick="selectNone()">Select None</button>
+                </div>
+                <div id="endpointsList" class="endpoints-list"></div>
+            </div>
+
+            <div class="panel">
+                <h2>Generated Subset</h2>
+                <div class="action-buttons">
+                    <button class="btn btn-success" onclick="generateSubset()">Generate Subset</button>
+                    <button class="btn" onclick="downloadSubset()">Download JSON</button>
+                    <button class="btn" onclick="copyToClipboard()">Copy to Clipboard</button>
+                </div>
+                <pre id="output">Your subset will appear here...</pre>
+            </div>
+        </div>
+
+        <div class="loading hidden" id="loading">
+            <div class="spinner"></div>
+            <p>Loading OpenAPI specification...</p>
+        </div>
+    </div>
+
+    <script>
+        let currentSpec = null;
+        let selectedEndpoints = new Set();
+
+        function showError(message) {
+            const errorContainer = document.getElementById('errorContainer');
+            errorContainer.innerHTML = `<div class="error">${message}</div>`;
+            setTimeout(() => {
+                errorContainer.innerHTML = '';
+            }, 5000);
+        }
+
+        function showLoading() {
+            document.getElementById('loading').classList.remove('hidden');
+            document.getElementById('mainContent').classList.add('hidden');
+        }
+
+        function hideLoading() {
+            document.getElementById('loading').classList.add('hidden');
+            document.getElementById('mainContent').classList.remove('hidden');
+        }
+
+        async function loadFromUrl() {
+            const url = document.getElementById('urlInput').value.trim();
+            if (!url) {
+                showError('Please enter a URL');
+                return;
+            }
+
+            showLoading();
+            try {
+                const response = await fetch(url);
+                if (!response.ok) {
+                    throw new Error(`HTTP error! status: ${response.status}`);
+                }
+                const spec = await response.json();
+                processSpec(spec);
+            } catch (error) {
+                hideLoading();
+                showError(`Failed to load spec from URL: ${error.message}`);
+            }
+        }
+
+        async function loadFromFile() {
+            const fileInput = document.getElementById('fileInput');
+            const file = fileInput.files[0];
+            if (!file) {
+                showError('Please select a file');
+                return;
+            }
+
+            showLoading();
+            try {
+                const text = await file.text();
+                const spec = JSON.parse(text);
+                processSpec(spec);
+            } catch (error) {
+                hideLoading();
+                showError(`Failed to parse file: ${error.message}`);
+            }
+        }
+
+        function processSpec(spec) {
+            currentSpec = spec;
+            selectedEndpoints.clear();
+            displayEndpoints();
+            updateSelectionInfo();
+            hideLoading();
+        }
+
+        function displayEndpoints() {
+            const container = document.getElementById('endpointsList');
+            container.innerHTML = '';
+
+            if (!currentSpec.paths) {
+                container.innerHTML = '<p>No paths found in specification</p>';
+                return;
+            }
+
+            // Group endpoints by tag
+            const endpointsByTag = {};
+            const noTag = 'No Tag';
+
+            // Collect all tags for filter
+            const allTags = new Set();
+
+            Object.entries(currentSpec.paths).forEach(([path, pathItem]) => {
+                Object.entries(pathItem).forEach(([method, operation]) => {
+                    if (['get', 'post', 'put', 'delete', 'patch', 'options', 'head'].includes(method)) {
+                        const tags = operation.tags || [noTag];
+                        tags.forEach(tag => {
+                            allTags.add(tag);
+                            if (!endpointsByTag[tag]) {
+                                endpointsByTag[tag] = [];
+                            }
+                            endpointsByTag[tag].push({ path, method, operation });
+                        });
+                    }
+                });
+            });
+
+            // Update tag filter
+            const tagFilter = document.getElementById('tagFilter');
+            tagFilter.innerHTML = '<option value="">All Tags</option>';
+            Array.from(allTags).sort().forEach(tag => {
+                const option = document.createElement('option');
+                option.value = tag;
+                option.textContent = tag;
+                tagFilter.appendChild(option);
+            });
+
+            // Display grouped endpoints
+            Object.entries(endpointsByTag).sort().forEach(([tag, endpoints]) => {
+                const group = createEndpointGroup(tag, endpoints);
+                container.appendChild(group);
+            });
+        }
+
+        function createEndpointGroup(tag, endpoints) {
+            const group = document.createElement('div');
+            group.className = 'endpoint-group';
+            group.dataset.tag = tag;
+
+            const header = document.createElement('div');
+            header.className = 'endpoint-group-header';
+            header.innerHTML = `
+                <span>${tag} (${endpoints.length})</span>
+                <span>▼</span>
+            `;
+            header.onclick = () => toggleGroup(group);
+
+            const endpointsContainer = document.createElement('div');
+            endpointsContainer.className = 'endpoints';
+
+            endpoints.forEach(({ path, method, operation }) => {
+                const endpoint = createEndpointElement(path, method, operation);
+                endpointsContainer.appendChild(endpoint);
+            });
+
+            group.appendChild(header);
+            group.appendChild(endpointsContainer);
+            return group;
+        }
+
+        function toggleGroup(group) {
+            const endpoints = group.querySelector('.endpoints');
+            const arrow = group.querySelector('.endpoint-group-header span:last-child');
+            
+            if (endpoints.style.display === 'none') {
+                endpoints.style.display = 'block';
+                arrow.textContent = '▼';
+            } else {
+                endpoints.style.display = 'none';
+                arrow.textContent = '▶';
+            }
+        }
+
+        function createEndpointElement(path, method, operation) {
+            const endpoint = document.createElement('div');
+            endpoint.className = 'endpoint';
+
+            const checkbox = document.createElement('input');
+            checkbox.type = 'checkbox';
+            checkbox.id = `${method}-${path}`;
+            checkbox.onchange = () => {
+                if (checkbox.checked) {
+                    selectedEndpoints.add(`${method}:${path}`);
+                } else {
+                    selectedEndpoints.delete(`${method}:${path}`);
+                }
+                updateSelectionInfo();
+            };
+
+            const endpointInfo = document.createElement('div');
+            endpointInfo.className = 'endpoint-info';
+
+            const methodBadge = document.createElement('span');
+            methodBadge.className = `method-badge method-${method}`;
+            methodBadge.textContent = method;
+
+            const pathSpan = document.createElement('span');
+            pathSpan.className = 'endpoint-path';
+            pathSpan.textContent = path;
+
+            const summary = document.createElement('span');
+            summary.className = 'endpoint-summary';
+            summary.textContent = operation.summary || '';
+
+            endpointInfo.appendChild(methodBadge);
+            endpointInfo.appendChild(pathSpan);
+            if (operation.summary) {
+                endpointInfo.appendChild(summary);
+            }
+
+            endpoint.appendChild(checkbox);
+            endpoint.appendChild(endpointInfo);
+
+            return endpoint;
+        }
+
+        function filterByTag() {
+            const selectedTag = document.getElementById('tagFilter').value;
+            const groups = document.querySelectorAll('.endpoint-group');
+
+            groups.forEach(group => {
+                if (!selectedTag || group.dataset.tag === selectedTag) {
+                    group.style.display = 'block';
+                } else {
+                    group.style.display = 'none';
+                }
+            });
+        }
+
+        function selectAll() {
+            const visibleCheckboxes = document.querySelectorAll('.endpoint-group:not([style*="display: none"]) input[type="checkbox"]');
+            visibleCheckboxes.forEach(cb => {
+                cb.checked = true;
+                const [method, ...pathParts] = cb.id.split('-');
+                selectedEndpoints.add(`${method}:${pathParts.join('-')}`);
+            });
+            updateSelectionInfo();
+        }
+
+        function selectNone() {
+            const visibleCheckboxes = document.querySelectorAll('.endpoint-group:not([style*="display: none"]) input[type="checkbox"]');
+            visibleCheckboxes.forEach(cb => {
+                cb.checked = false;
+                const [method, ...pathParts] = cb.id.split('-');
+                selectedEndpoints.delete(`${method}:${pathParts.join('-')}`);
+            });
+            updateSelectionInfo();
+        }
+
+        function updateSelectionInfo() {
+            const info = document.getElementById('selectionInfo');
+            info.textContent = `${selectedEndpoints.size} endpoint(s) selected`;
+        }
+
+        function generateSubset() {
+            if (selectedEndpoints.size === 0) {
+                showError('Please select at least one endpoint');
+                return;
+            }
+
+            const subset = {
+                paths: {},
+                components: {
+                    schemas: {},
+                    parameters: {},
+                    responses: {},
+                    requestBodies: {},
+                    headers: {},
+                }
+            };
+
+            // Track all referenced schemas
+            const referencedSchemas = new Set();
+            const referencedParameters = new Set();
+            const referencedResponses = new Set();
+            const referencedRequestBodies = new Set();
+
+            // Add selected endpoints
+            selectedEndpoints.forEach(endpointKey => {
+                const [method, path] = endpointKey.split(':');
+                if (!subset.paths[path]) {
+                    subset.paths[path] = {};
+                }
+                
+                const operation = currentSpec.paths[path][method];
+                subset.paths[path][method] = operation;
+
+                // Collect references from the operation
+                collectReferences(operation, referencedSchemas, referencedParameters, referencedResponses, referencedRequestBodies);
+            });
+
+            // Add path-level parameters if any selected method uses them
+            Object.keys(subset.paths).forEach(path => {
+                if (currentSpec.paths[path].parameters) {
+                    subset.paths[path].parameters = currentSpec.paths[path].parameters;
+                    currentSpec.paths[path].parameters.forEach(param => {
+                        if (param.$ref) {
+                            const schemaName = extractRefName(param.$ref);
+                            referencedParameters.add(schemaName);
+                        }
+                    });
+                }
+            });
+
+            // Copy all referenced components
+            copyReferencedComponents(subset, referencedSchemas, referencedParameters, referencedResponses, referencedRequestBodies);
+
+
+            // Add tags if present
+            if (currentSpec.tags) {
+                const usedTags = new Set();
+                Object.values(subset.paths).forEach(pathItem => {
+                    Object.values(pathItem).forEach(operation => {
+                        if (operation.tags) {
+                            operation.tags.forEach(tag => usedTags.add(tag));
+                        }
+                    });
+                });
+                subset.tags = currentSpec.tags.filter(tag => usedTags.has(tag.name));
+            }
+
+            const output = document.getElementById('output');
+            output.textContent = JSON.stringify(subset, null, 2);
+        }
+
+        function collectReferences(obj, schemas, parameters, responses, requestBodies, visited = new Set()) {
+            if (!obj || typeof obj !== 'object' || visited.has(obj)) {
+                return;
+            }
+            visited.add(obj);
+
+            if (Array.isArray(obj)) {
+                obj.forEach(item => collectReferences(item, schemas, parameters, responses, requestBodies, visited));
+                return;
+            }
+
+            Object.entries(obj).forEach(([key, value]) => {
+                if (key === '$ref' && typeof value === 'string') {
+                    if (value.includes('/schemas/')) {
+                        schemas.add(extractRefName(value));
+                    } else if (value.includes('/parameters/')) {
+                        parameters.add(extractRefName(value));
+                    } else if (value.includes('/responses/')) {
+                        responses.add(extractRefName(value));
+                    } else if (value.includes('/requestBodies/')) {
+                        requestBodies.add(extractRefName(value));
+                    }
+                } else if (typeof value === 'object') {
+                    collectReferences(value, schemas, parameters, responses, requestBodies, visited);
+                }
+            });
+        }
+
+        function extractRefName(ref) {
+            return ref.split('/').pop();
+        }
+
+        function copyReferencedComponents(subset, schemas, parameters, responses, requestBodies) {
+            const processedSchemas = new Set();
+            const processedParameters = new Set();
+            const processedResponses = new Set();
+            const processedRequestBodies = new Set();
+
+            // Helper function to process a set of references
+            const processReferences = (refs, processed, source, target, type) => {
+                const toProcess = Array.from(refs);
+                while (toProcess.length > 0) {
+                    const name = toProcess.pop();
+                    if (processed.has(name)) continue;
+                    processed.add(name);
+
+                    if (source && source[name]) {
+                        target[name] = source[name];
+                        
+                        // Find nested references
+                        const nestedSchemas = new Set();
+                        const nestedParameters = new Set();
+                        const nestedResponses = new Set();
+                        const nestedRequestBodies = new Set();
+                        
+                        collectReferences(source[name], nestedSchemas, nestedParameters, nestedResponses, nestedRequestBodies);
+                        
+                        nestedSchemas.forEach(s => {
+                            if (!processedSchemas.has(s)) toProcess.push(s);
+                        });
+                        
+                        if (type === 'schemas') {
+                            schemas.add(...nestedSchemas);
+                        }
+                    }
+                }
+            };
+
+            // Process all component types
+            if (currentSpec.components) {
+                processReferences(schemas, processedSchemas, currentSpec.components.schemas, subset.components.schemas, 'schemas');
+                processReferences(parameters, processedParameters, currentSpec.components.parameters, subset.components.parameters, 'parameters');
+                processReferences(responses, processedResponses, currentSpec.components.responses, subset.components.responses, 'responses');
+                processReferences(requestBodies, processedRequestBodies, currentSpec.components.requestBodies, subset.components.requestBodies, 'requestBodies');
+            }
+
+            // For Swagger 2.0 compatibility
+            if (currentSpec.definitions) {
+                subset.definitions = {};
+                processReferences(schemas, processedSchemas, currentSpec.definitions, subset.definitions, 'schemas');
+                delete subset.components; // Swagger 2.0 doesn't use components
+            }
+        }
+
+        function downloadSubset() {
+            const output = document.getElementById('output').textContent;
+            if (output === 'Your subset will appear here...') {
+                showError('Please generate a subset first');
+                return;
+            }
+
+            const blob = new Blob([output], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'openapi-subset.json';
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+        }
+
+        async function copyToClipboard() {
+            const output = document.getElementById('output').textContent;
+            if (output === 'Your subset will appear here...') {
+                showError('Please generate a subset first');
+                return;
+            }
+
+            try {
+                await navigator.clipboard.writeText(output);
+                showError('Copied to clipboard!'); // Using error div for success message too
+            } catch (err) {
+                showError('Failed to copy to clipboard');
+            }
+        }
+    </script>
+</body>
+</html>

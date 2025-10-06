@@ -49,6 +49,7 @@ TEMPLATE_PAGES = {
     "extra/pyodide.html": "extra/pyodide.html",
     "extra/imageEdit.html": "extra/imageEdit.html",
     "extra/aiconvo.html": "extra/aiconvo.html",
+    "extra/openapiSubset.html": "extra/openapiSubset.html",
     # "src/resume.html": "dest/resume.html",
     # "src/contact.html": "dest/contact.html",
 }
