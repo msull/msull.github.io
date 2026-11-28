@@ -64,6 +64,17 @@ Put an image next to the post and reference it with `{attach}`:
 ![Paste button]({attach}paste-button-example.png)
 ```
 
+For a caption, use a `<figure>`. The same works around a `<video>`:
+
+```html
+<figure>
+  <img src="{attach}bear.jpg" alt="What the picture shows" width="1320" height="910">
+  <figcaption>The caption, set smaller and greyer than the text.</figcaption>
+</figure>
+```
+
+Files attached to a draft stay out of the published site along with the draft.
+
 Link to another post with `[text]({filename}other-post.md)`.
 
 Any standalone `.html` file dropped into `content/extra/` is published untouched at

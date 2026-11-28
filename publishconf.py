@@ -13,5 +13,8 @@ FEED_ALL_ATOM = "feeds/all.atom.xml"
 CATEGORY_FEED_ATOM = "feeds/{slug}.atom.xml"
 
 # Posts marked `Status: draft` show up in local preview but are never published.
+# The plugin does the same for the images and videos they attach.
 DRAFT_SAVE_AS = ""
 DRAFT_PAGE_SAVE_AS = ""
+PLUGIN_PATHS = ["plugins"]
+PLUGINS = ["draft_media"]
