@@ -1,34 +1,24 @@
 name: deploy-pelican
 
 on:
-  # Trigger the workflow on push on main branch,
   push:
     branches:
       - main
+  workflow_dispatch:
 
 permissions:
   contents: write
 
 jobs:
   build:
-    runs-on: ubuntu-22.04
+    runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v3
-      - uses: actions/setup-python@v3
-      - name: Install Stork
-        run: |
-          wget https://files.stork-search.net/releases/v1.6.0/stork-ubuntu-20-04
-          chmod +x stork-ubuntu-20-04
-          mv stork-ubuntu-20-04 /usr/local/bin/stork
-      - name: Install dependencies and theme
-        run: |
-          echo "Install dependencies"
-          pip install -r requirements.txt
-      - name: Compile with pelican
-        run: |
-          pelican content -s publishconf.py
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+      - name: Build site
+        run: uv run --locked pelican -s publishconf.py --fatal errors
       - name: Deploy to GitHub Pages
-        uses: peaceiris/actions-gh-pages@v3
+        uses: peaceiris/actions-gh-pages@v4
         if: ${{ github.ref == 'refs/heads/main' }}
         with:
           github_token: ${{ secrets.PUBLISH_TOKEN }}

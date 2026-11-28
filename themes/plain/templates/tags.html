@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+
+{% block title %}Tags · {{ SITENAME }}{% endblock %}
+
+{% block content %}
+<h1 class="list-title">Tags</h1>
+<ul class="tag-cloud">
+  {% for tag, tagged in tags | sort(attribute='0.name', case_sensitive=false) %}
+  <li><a href="{{ SITEURL }}/{{ tag.url }}">{{ tag }}</a> <span class="count">{{ tagged | length }}</span></li>
+  {% endfor %}
+</ul>
+{% endblock %}

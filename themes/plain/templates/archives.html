@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% from "_macros.html" import post_list with context %}
+
+{% block title %}Archive · {{ SITENAME }}{% endblock %}
+
+{% block content %}
+<h1 class="list-title">Archive</h1>
+{{ post_list(articles) }}
+{% endblock %}

@@ -1,6 +1,5 @@
 Title: EditGuru - Sample Outputs
 Date: 2025-02-25 10:40
-Category: Snippets
 Tags: EditGuru
 
 ```shell

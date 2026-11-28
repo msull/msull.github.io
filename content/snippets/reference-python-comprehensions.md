@@ -1,6 +1,5 @@
 Title: Python List Comprehensions Reference
 Date: 2025-01-16 12:00
-Category: snippets
 Tags: python, guides
 
 ## Python List Comprehensions Reference

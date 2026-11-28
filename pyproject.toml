@@ -1,0 +1,9 @@
+[project]
+name = "blog"
+version = "0"
+description = "Source for msull.github.io"
+requires-python = ">=3.11"
+dependencies = [
+    "pelican[markdown]>=4.12,<5",
+    "pymdown-extensions>=10.14",
+]

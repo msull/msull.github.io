@@ -1,83 +1,77 @@
 AUTHOR = "Sully"
 SITENAME = "Sully's Page"
+SITESUBTITLE = "Articles, code snippets and links."
 SITEURL = ""
 
-PATH = "content"
-
 TIMEZONE = "America/Los_Angeles"
-
 DEFAULT_LANG = "en"
+DEFAULT_DATE_FORMAT = "%B %-d, %Y"
 
-# Feed generation is usually not desired when developing
+# --- Content -----------------------------------------------------------------
+# A post's kind comes from the folder it lives in:
+#   content/blog/      -> articles
+#   content/snippets/  -> code snippets and references
+#   content/links/     -> link posts (add a `Link: https://...` line)
+PATH = "content"
+ARTICLE_PATHS = ["blog", "snippets", "links"]
+PAGE_PATHS = ["pages"]
+
+# Copied to the site as-is. Any standalone .html dropped in content/extra/ is
+# published at /extra/<name>.html.
+STATIC_PATHS = ["images", "extra"]
+IGNORE_FILES = ["**/.*", "snippet.html"]  # snippet.html is a scratch file
+
+# Label shown next to each post, keyed by folder name.
+KIND_LABELS = {"blog": "article", "snippets": "snippet", "links": "link"}
+
+# Header navigation: (label, path relative to the site root).
+MENU = [
+    ("Articles", "category/blog.html"),
+    ("Snippets", "category/snippets.html"),
+    ("Links", "category/links.html"),
+    ("Tools", "pages/tools-and-toys.html"),
+    ("About", "pages/about.html"),
+]
+
+# Footer links.
+SOCIAL = [
+    ("GitHub", "https://github.com/msull/"),
+    ("LinkedIn", "https://www.linkedin.com/in/msullenberger/"),
+]
+
+# --- Markdown ----------------------------------------------------------------
+MARKDOWN = {
+    "extension_configs": {
+        # Tables, footnotes, attribute lists, and fenced code blocks that
+        # accept title="...", hl_lines="..." and linenums="1".
+        "pymdownx.extra": {},
+        "pymdownx.highlight": {
+            "auto_title": True,  # label each block with its language
+            "auto_title_map": {"Text Only": "Text", "Bash Session": "Console"},
+            "linenums_style": "pymdownx-inline",
+        },
+        "pymdownx.magiclink": {},  # bare URLs become links
+        "pymdownx.tilde": {},  # ~~strikethrough~~
+        "pymdownx.tasklist": {},  # - [ ] checkboxes
+        "markdown.extensions.toc": {"permalink": "#"},  # heading anchors
+        "markdown.extensions.meta": {},
+    },
+    "output_format": "html5",
+}
+
+# --- Output ------------------------------------------------------------------
+THEME = "themes/plain"
+OUTPUT_PATH = "blog-output"
+DELETE_OUTPUT_DIRECTORY = True
+RELATIVE_URLS = True
+DEFAULT_PAGINATION = 30
+
+DIRECT_TEMPLATES = ["index", "tags", "archives", "404"]
+AUTHOR_SAVE_AS = ""
+
+# Feeds are only generated for the published site (see publishconf.py).
 FEED_ALL_ATOM = None
 CATEGORY_FEED_ATOM = None
 TRANSLATION_FEED_ATOM = None
 AUTHOR_FEED_ATOM = None
 AUTHOR_FEED_RSS = None
-
-# Blogroll
-LINKS = (
-    # ("Pelican", "https://getpelican.com/"),
-    # ("Python.org", "https://www.python.org/"),
-    # ("Jinja2", "https://palletsprojects.com/p/jinja/"),
-    # ("You can modify those links in your config file", "#"),
-)
-
-PLUGINS = [
-    "neighbors",  # find next, previous article
-    "search",
-]
-
-# Social widget
-SOCIAL = (
-    ("linkedin", "https://www.linkedin.com/in/msullenberger/"),
-    ("github", "https://github.com/msull/"),
-)
-
-DEFAULT_PAGINATION = 25
-
-# Uncomment following line if you want document-relative URLs when developing
-RELATIVE_URLS = True
-
-OUTPUT_PATH = "blog-output"
-DELETE_OUTPUT_DIRECTORY = True
-
-STATIC_PATHS = ["images"]
-
-TEMPLATE_PAGES = {
-    "extra/api_explorer.html": "extra/api_explorer.html",
-    "extra/pyodide.html": "extra/pyodide.html",
-    "extra/imageEdit.html": "extra/imageEdit.html",
-    "extra/aiconvo.html": "extra/aiconvo.html",
-    "extra/openapiSubset.html": "extra/openapiSubset.html",
-    # "src/resume.html": "dest/resume.html",
-    # "src/contact.html": "dest/contact.html",
-}
-# EXTRA_PATH_METADATA = {
-#     "": {"path": "api_explorer.html"},
-#     "extra/pyodide.html": {"path": "pyodide.html"},
-# }
-THEME = "themes/elegant"
-
-TAGS_URL = "tags"
-CATEGORIES_URL = "categories"
-ARCHIVES_URL = "archives"
-
-IGNORE_FILES = ["*.html"]
-
-DIRECT_TEMPLATES = [
-    "index",
-    "tags",
-    "categories",
-    "authors",
-    "archives",
-    "404",
-]
-# DIRECT_TEMPLATES = [
-#     "index",
-#     "authors",
-#     "categories",
-#     "tags",
-#     "archives",
-#     "404",
-# ]

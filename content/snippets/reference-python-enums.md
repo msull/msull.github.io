@@ -1,6 +1,5 @@
 Title: Python Enum Reference
 Date: 2025-06-05 11:36
-Category: snippets
 Tags: python, guides
 
 I am always forgetting the particulars of this, so here is a quick reminder.

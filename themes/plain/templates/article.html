@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% block title %}{{ article.title | striptags }} · {{ SITENAME }}{% endblock %}
+
+{% block head_meta %}
+<meta name="description" content="{{ article.summary | striptags | truncate(160) | trim }}">
+<meta name="author" content="{{ article.author }}">
+{% endblock %}
+
+{% block content %}
+<article class="post">
+  <header class="post-header">
+    <p class="post-meta">
+      <time datetime="{{ article.date.isoformat() }}">{{ article.locale_date }}</time>
+      <a class="kind" href="{{ SITEURL }}/{{ article.category.url }}">{{ KIND_LABELS.get(article.category.slug, article.category.name) }}</a>
+      {% if article.status == 'draft' %}<span class="kind draft">draft</span>{% endif %}
+      {% if article.author and article.author.name != AUTHOR %}<span class="byline">by {{ article.author }}</span>{% endif %}
+    </p>
+    <h1>{{ article.title }}</h1>
+    {% if article.link %}
+    <p class="post-link"><a href="{{ article.link }}">{{ article.link | replace('https://', '', 1) | replace('http://', '', 1) | replace('www.', '', 1) | trim('/') }} <span aria-hidden="true">↗</span></a></p>
+    {% endif %}
+  </header>
+
+  <div class="prose">
+    {{ article.content }}
+  </div>
+
+  <footer class="post-footer">
+    {% if article.tags %}
+    <ul class="tags" aria-label="Tags">
+      {% for tag in article.tags %}<li><a href="{{ SITEURL }}/{{ tag.url }}">{{ tag }}</a></li>{% endfor %}
+    </ul>
+    {% endif %}
+
+    {% if article in articles %}
+    {% set i = articles.index(article) %}
+    {% set newer = articles[i - 1] if i > 0 else none %}
+    {% set older = articles[i + 1] if i + 1 < articles | length else none %}
+    <nav class="post-nav" aria-label="More posts">
+      {% if older %}<a rel="prev" href="{{ SITEURL }}/{{ older.url }}"><span>← Older</span>{{ older.title }}</a>{% else %}<span></span>{% endif %}
+      {% if newer %}<a rel="next" href="{{ SITEURL }}/{{ newer.url }}"><span>Newer →</span>{{ newer.title }}</a>{% endif %}
+    </nav>
+    {% endif %}
+  </footer>
+</article>
+{% endblock %}

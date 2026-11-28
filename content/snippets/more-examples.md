@@ -1,6 +1,5 @@
 Title: More examples
 Date: 2024-11-14
-Category: snippets
 Tags: pelican, markdown, tutorial
 Slug: more-examples
 Author: ChatGPT 4o

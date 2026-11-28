@@ -1,6 +1,5 @@
 Title: Frozen Shoulder Recovery - Deep Research
 Date: 2025-03-20 10:00
-Category: Blog
 Author: ChatGPT 4o
 Summary: Deep research on Frozen Shoulder by OpenAI's GPT 4.5
 Tags: largelanguagemodels, deepresearch

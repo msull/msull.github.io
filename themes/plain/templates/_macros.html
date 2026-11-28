@@ -1,0 +1,38 @@
+{# Host name of a URL, without a leading "www." #}
+{% macro domain(url) -%}
+{{ url.split('/')[2] | replace('www.', '', 1) if '//' in url else url }}
+{%- endmacro %}
+
+{# Posts grouped under year headings, newest first. #}
+{% macro post_list(items, show_kind=true) %}
+{% for year, group in items | groupby('date.year') | reverse %}
+<section class="year">
+  <h2>{{ year }}</h2>
+  <ul class="post-list">
+    {% for a in group %}
+    <li>
+      <time datetime="{{ a.date.strftime('%Y-%m-%d') }}">{{ a.date.strftime('%b %d') }}</time>
+      <div class="entry">
+        <a class="entry-title" href="{{ SITEURL }}/{{ a.url }}">{{ a.title }}</a>
+        {% if a.link %}<span class="entry-domain">{{ domain(a.link) }}</span>{% endif %}
+        {% if a.metadata.get('summary') %}<p class="entry-summary">{{ a.metadata.get('summary') | striptags }}</p>{% endif %}
+      </div>
+      {% if show_kind %}
+      <a class="kind" href="{{ SITEURL }}/{{ a.category.url }}">{{ KIND_LABELS.get(a.category.slug, a.category.name) }}</a>
+      {% endif %}
+    </li>
+    {% endfor %}
+  </ul>
+</section>
+{% endfor %}
+{% endmacro %}
+
+{% macro pagination(page, paginator, previous_page, next_page) %}
+{% if paginator and paginator.num_pages > 1 %}
+<nav class="pagination" aria-label="Pages">
+  {% if page.has_previous() %}<a rel="prev" href="{{ SITEURL }}/{{ previous_page.url }}">← Newer</a>{% else %}<span></span>{% endif %}
+  <span class="page-count">Page {{ page.number }} of {{ paginator.num_pages }}</span>
+  {% if page.has_next() %}<a rel="next" href="{{ SITEURL }}/{{ next_page.url }}">Older →</a>{% else %}<span></span>{% endif %}
+</nav>
+{% endif %}
+{% endmacro %}

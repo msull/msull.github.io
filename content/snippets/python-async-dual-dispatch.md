@@ -1,6 +1,5 @@
 Title: Adding a Sync Version to Async Functions
 Date: 2024-11-19 21:39
-Category: snippets
 Tags: python, async, decorator, Guido
 
 Sometimes you need to call an async function synchronously. This `add_sync_version` decorator makes it straightforward

@@ -1,6 +1,5 @@
 Title: 1password CLI Examples
 Date: 2024-11-15 12:00
-Category: snippets
 Tags: 1password
 
 Snippets for using the 1password CLI tool; learned about this tool today while reading

@@ -1,0 +1,12 @@
+{% extends "index.html" %}
+{% from "_macros.html" import post_list with context %}
+
+{# Use the label from MENU ("Articles") rather than the folder name ("blog"). #}
+{% set ns = namespace(heading=category.name) %}
+{% for label, link in MENU if link == category.url %}{% set ns.heading = label %}{% endfor %}
+
+{% block title %}{{ ns.heading }} · {{ SITENAME }}{% endblock %}
+
+{% block list_header %}<h1 class="list-title">{{ ns.heading }}</h1>{% endblock %}
+
+{% block list %}{{ post_list(articles_page.object_list, show_kind=false) }}{% endblock %}

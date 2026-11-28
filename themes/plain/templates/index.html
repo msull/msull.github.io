@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% from "_macros.html" import post_list, pagination with context %}
+
+{% block content %}
+{% block list_header %}
+{% if SITESUBTITLE and articles_page.number == 1 %}<p class="intro">{{ SITESUBTITLE }}</p>{% endif %}
+{% if DRAFT_SAVE_AS and drafts and articles_page.number == 1 %}
+<section class="year">
+  <h2>Drafts</h2>
+  <ul class="post-list">
+    {% for draft in drafts | sort(attribute='date', reverse=true) %}
+    <li>
+      <time datetime="{{ draft.date.strftime('%Y-%m-%d') }}">{{ draft.date.strftime('%b %d') }}</time>
+      <div class="entry"><a class="entry-title" href="{{ SITEURL }}/{{ draft.url }}">{{ draft.title }}</a></div>
+    </li>
+    {% endfor %}
+  </ul>
+</section>
+{% endif %}
+{% endblock %}
+
+{% block list %}{{ post_list(articles_page.object_list) }}{% endblock %}
+
+{{ pagination(articles_page, articles_paginator, articles_previous_page, articles_next_page) }}
+{% endblock %}
