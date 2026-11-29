@@ -1,0 +1,111 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 888" role="img" aria-label="Flow diagram: one turn of the bear, from hearing to speaking, with the decision calls before and after the reply">
+  <style>
+    svg { color: #1d1c1a; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+    @media (prefers-color-scheme: dark) { svg { color: #e7e4de; } }
+    .box { fill: none; stroke: currentColor; stroke-width: 1.5; }
+    .heavy { fill: none; stroke: currentColor; stroke-width: 2.6; }
+    .soft { fill: none; stroke: currentColor; stroke-width: 1.5; stroke-dasharray: 5 4; }
+    .line { fill: none; stroke: currentColor; stroke-width: 1.5; }
+    .t { fill: currentColor; font-size: 14.5px; text-anchor: middle; }
+    .s { fill: currentColor; font-size: 12px; text-anchor: middle; opacity: 0.72; }
+    .l { fill: currentColor; font-size: 12px; opacity: 0.72; }
+    .v { fill: currentColor; font-size: 12px; text-anchor: middle; opacity: 0.72; }
+  </style>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="currentColor"/>
+    </marker>
+  </defs>
+
+  <!-- I say something -->
+  <rect class="box" x="110" y="16" width="300" height="56" rx="28"/>
+  <text class="t" x="260" y="41">I say something</text>
+  <text class="s" x="260" y="59">after “Hey Georgie Bear”, or a click on its face</text>
+  <path class="line" d="M260 72 V104" marker-end="url(#arrow)"/>
+
+  <!-- ears -->
+  <rect class="box" x="70" y="106" width="380" height="56" rx="6"/>
+  <text class="t" x="260" y="131">Its ears turn speech into text</text>
+  <text class="s" x="260" y="149">a wake-phrase model listens · Whisper transcribes</text>
+  <path class="line" d="M260 162 V194" marker-end="url(#arrow)"/>
+
+  <!-- before the reply: three decision calls -->
+  <rect class="soft" x="70" y="196" width="380" height="56" rx="6"/>
+  <text class="t" x="260" y="221">Does this need a look through the camera?</text>
+  <text class="s" x="260" y="239">decision call</text>
+  <path class="line" d="M450 224 H508" marker-end="url(#arrow)"/>
+  <rect class="box" x="510" y="196" width="240" height="56" rx="6"/>
+  <text class="t" x="630" y="221">The camera takes a picture</text>
+  <text class="s" x="630" y="239">at 60% or more</text>
+  <path class="line" d="M260 252 V268" marker-end="url(#arrow)"/>
+
+  <rect class="soft" x="70" y="270" width="380" height="56" rx="6"/>
+  <text class="t" x="260" y="295">Can it answer from what it already knows?</text>
+  <text class="s" x="260" y="313">decision call</text>
+  <path class="line" d="M450 298 H508" marker-end="url(#arrow)"/>
+  <rect class="box" x="510" y="270" width="240" height="56" rx="6"/>
+  <text class="t" x="630" y="295">It answers from its memory</text>
+  <text class="s" x="630" y="313">at 80% or more</text>
+  <path class="line" d="M260 326 V342" marker-end="url(#arrow)"/>
+
+  <rect class="soft" x="70" y="344" width="380" height="56" rx="6"/>
+  <text class="t" x="260" y="369">Is this one for its books?</text>
+  <text class="s" x="260" y="387">decision call</text>
+  <path class="line" d="M450 372 H508" marker-end="url(#arrow)"/>
+  <rect class="heavy" x="510" y="344" width="240" height="72" rx="6"/>
+  <text class="t" x="630" y="369">Its books: Claude</text>
+  <text class="s" x="630" y="387">at 60% or more, in the background</text>
+  <text class="s" x="630" y="403">calendar, notes and the web</text>
+  <path class="line" d="M260 400 V432" marker-end="url(#arrow)"/>
+
+  <!-- the reply -->
+  <rect class="box" x="70" y="434" width="380" height="56" rx="6"/>
+  <text class="t" x="260" y="459">The chat model writes the reply</text>
+  <text class="s" x="260" y="477">and may use its tools: blanket, timer, stories, memory</text>
+  <path class="line" d="M260 490 V522" marker-end="url(#arrow)"/>
+
+  <!-- speech -->
+  <rect class="box" x="70" y="524" width="380" height="56" rx="6"/>
+  <text class="t" x="260" y="549">Its voice says each sentence as it is written</text>
+  <text class="s" x="260" y="567">the real mouth and arms follow along</text>
+  <path class="line" d="M260 580 V612" marker-end="url(#arrow)"/>
+
+  <!-- after the reply: two decision calls -->
+  <rect class="soft" x="70" y="614" width="380" height="56" rx="6"/>
+  <text class="t" x="260" y="639">Did it only say what it was about to do?</text>
+  <text class="s" x="260" y="657">decision call</text>
+  <path class="line" d="M450 642 H508" marker-end="url(#arrow)"/>
+  <rect class="box" x="510" y="614" width="205" height="56" rx="6"/>
+  <text class="t" x="612.5" y="639">It gets another turn</text>
+  <text class="s" x="612.5" y="657">at 85% or more, twice at most</text>
+  <path class="line" d="M260 670 V686" marker-end="url(#arrow)"/>
+
+  <rect class="soft" x="70" y="688" width="380" height="56" rx="6"/>
+  <text class="t" x="260" y="713">Should it have set a wake timer?</text>
+  <text class="s" x="260" y="731">decision call</text>
+  <path class="line" d="M450 716 H508" marker-end="url(#arrow)"/>
+  <rect class="box" x="510" y="688" width="205" height="56" rx="6"/>
+  <text class="t" x="612.5" y="713">Shown on the page</text>
+  <text class="s" x="612.5" y="731">nothing acts on it yet</text>
+  <path class="line" d="M260 744 V776" marker-end="url(#arrow)"/>
+
+  <!-- between turns -->
+  <rect class="box" x="70" y="778" width="380" height="56" rx="28"/>
+  <text class="t" x="260" y="811">It waits for the next turn</text>
+
+  <!-- the answer from the books comes back later -->
+  <path class="line" d="M738 416 V806 H452" marker-end="url(#arrow)"/>
+  <text class="s" x="594" y="798">the answer, when it comes</text>
+
+  <!-- the next turn: back to the top when I speak, straight to the chat model otherwise -->
+  <path class="line" d="M70 818 H22 V44 H108" marker-end="url(#arrow)"/>
+  <text class="v" transform="rotate(-90 15 250)" x="15" y="250">when I speak again</text>
+  <path class="line" d="M70 794 H46 V462 H68" marker-end="url(#arrow)"/>
+  <text class="v" transform="rotate(-90 39 628)" x="39" y="628">its timer, carrying on, or an answer from its books</text>
+
+  <!-- key -->
+  <rect class="soft" x="70" y="858" width="34" height="18" rx="4"/>
+  <text class="l" x="114" y="871">a yes-or-no question put to the decision model</text>
+  <rect class="heavy" x="430" y="858" width="34" height="18" rx="4"/>
+  <text class="l" x="474" y="871">the slower, more capable mind</text>
+</svg>

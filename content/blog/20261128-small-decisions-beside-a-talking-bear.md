@@ -12,7 +12,7 @@ I was playing hide-and-seek with a talking teddy bear when it promised to come l
 
 I asked Claude Code to show the last few lines of conversation to a small decision model. *Should the bear have a timer running right now?* For the first version I just wanted the score on screen.
 
-That's how I've been using decision models. I supply the evidence and the possible answers. The model returns a probability for each, and my code decides what to do with it. On that hide-and-seek turn, the two-billion-parameter model gave “yes” an 18% chance. The four-billion-parameter model gave it 85%. I ran the smaller one anyway. It fit beside Gemma, the bear's chat model, on my laptop's 16 GB GPU and answered in about 50 milliseconds. With the larger one I could hear the cost of swapping models in the silence between turns.
+That's how I've been using decision models. I supply the evidence and the possible answers. The model returns a probability for each, and my code decides what to do with it. On that hide-and-seek turn, the two-billion-parameter model gave “yes” an 18% chance. The four-billion-parameter model gave it 85%. I ran the smaller one anyway. It fit beside Gemma, the bear's chat model, on my laptop's 16 GB GPU and answered in about 50 milliseconds. I knew its answers would improve with experience and experiments.
 
 ## Why I had a decision model on my gaming laptop
 
@@ -53,5 +53,46 @@ Take the request at the bottom of this test page. I've picked up the dry cleanin
 </figure>
 
 On a test page with nine entries and 36 invented things to say to it, the 4B model picked out all 27 expected changes, with one extra highlight. I tuned the wording and threshold on those same examples. The part I like is what happens when it guesses wrong. The bear interrupted my story. The journal briefly points at the wrong line. I started by putting a score on screen so I could watch the model work. Here, seeing which line it thinks I meant is useful in its own right. [The journal experiment](https://supersully007.github.io/familiar/2026-11-27-where-the-minute-went/#1018-something-is-coming)
+
+## How the decisions fit into a turn
+
+These days the bear also has a line to Claude, which it thinks of as its big books. One turn looks like this.
+
+<figure>
+  <a href="{attach}bear-turn-loop.svg"><img src="{attach}bear-turn-loop.svg" alt="A flow diagram of one turn. I say something and the bear's ears turn it into text. Three decision calls follow: whether it needs a look through the camera, which takes a picture at 60% or more; whether the bear can answer from what it already knows, which it does at 80% or more; and whether it is one for its books, which hands it to Claude in the background at 60% or more. The chat model writes the reply and the voice says it. Two more decision calls follow: whether the bear only said what it was about to do, which gives it another turn at 85% or more, and whether it should have set a wake timer, which is only shown. Then it waits for the next turn, which starts when I speak, its timer goes off, it carries on, or an answer comes from its books." width="760" height="888" loading="lazy"></a>
+  <figcaption>One turn of the bear. The dashed boxes are decision calls, and each number is the score at which my code acts on the answer.</figcaption>
+</figure>
+
+A question only got to act once I'd seen how it scored on examples. For “did it stop too early?” that started with 20 sample endings and a line at 90%. Rewording the question and adding examples moved the line to 85%. Then 19 new short conversations put natural stops as high as 94%, in among the stalls. Eight variations of the wording, and of how much conversation the model sees, all left that overlap. That's where the question-mark rule came from. With the rule, and with the model shown two lines of conversation where it had seen eight, 47 of the 48 examples came out right.
+
+<figure>
+  <a href="{attach}stopped-too-early-scores.svg"><img src="{attach}stopped-too-early-scores.svg" alt="Three strip plots of scores from 0 to 100 percent, each with a row of filled dots for stalls and a row of hollow dots for natural stops, and a dashed line at the threshold. In the first, the line at 90 sits above the highest natural stop at 85 and one stall lies below it at 79. In the second, the line at 85 has natural stops up to 79 on one side and all stalls but one, at 82, on the other. In the third, five natural stops lie at or above the line at 85, the highest at 94, among the stalls." width="720" height="482" loading="lazy"></a>
+  <figcaption>The “stopped too early” score from <code>d3:2b</code> for each example. Filled dots are lines where the bear had stalled, and hollow dots are natural stops.</figcaption>
+</figure>
+
+Every question asked before the reply also delays the bear's first word. So the chat model now starts its reply at the same moment the questions go out, and the reply is held until the answers are in. If an answer changes what the chat model should have been asked, that reply is thrown away and it's asked again. On the desk operator, a typed “Thank you, that's all.” had waited 3.96 seconds for its first sound. With the early reply and the two questions asked together, it waited 1.80. That's one turn each way, a day apart and on two copies of the operator, so I read it as a sketch. A reply that gets thrown away is a model call for nothing.
+
+<figure>
+  <a href="{attach}early-reply-timelines.svg"><img src="{attach}early-reply-timelines.svg" alt="Six timelines on one scale of seconds, in three pairs, before and after. For an ordinary short reply, before: two questions run one after the other until 2.35 seconds, the chat model writes the reply by 3.54, and the first sound is sent at 3.96. After: both questions and the reply start at 0, the reply is held until the slower question answers at 1.52, and the first sound is sent at 1.80. For a request that goes to Claude, the first sound moves from 3.76 seconds to 3.09. For one answered from what it already knows, from 6.39 to 3.19." width="790" height="650" loading="lazy"></a>
+  <figcaption>One turn per row, from the desk operator's logs. “Exchange” is the operator's name for Claude. Each “before” is my running operator and each “after” is a sample copy, so the pairs are not like for like.</figcaption>
+</figure>
+
+These are all the decision calls Familiar makes today, with the score at which each one acts.
+
+| Question | Where | Acts at | What it does |
+| --- | --- | ---: | --- |
+| Does what I said need a look through the camera? | Anything with a camera | 60% | Takes a picture for the chat model |
+| Does it need the guide book? | The bear with a guide book | 60% | Opens the book at the pages that match |
+| Can it answer from what it already knows? | Bear, desk operator | 80% | Answers from its memory and the conversation |
+| Does it need Claude? | Bear, desk operator | 60% | Hands the request to Claude and says so |
+| Did it only say what it was about to do? | Every character | 85% | Gives it another turn, twice at most |
+| Would carrying on need the camera? | Anything with a camera | 60% | Takes a picture before that extra turn |
+| Should it have set a wake timer? | Every character | 50% | Nothing yet. The score is only shown |
+| Is this one for the journal? | Journal | 50% | Hands it to the Keeper |
+| Is a new entry coming? | Journal | 70% | Shows the pencil on an empty line |
+| Will this entry change? Asked once for each entry | Journal | 70% | Highlights the entry |
+| Is this fact worth keeping? | Memory | 50% | Saves it after the conversation |
+| Is this a fact it must never forget? | Memory | 50% | Pins the note |
+| Which older fact does this one replace? | Memory | 80% | Retires the older fact |
 
 Thanks to Adafruit and M. LeBlanc-Williams for [Robotic AI Bear using ChatGPT](https://learn.adafruit.com/robotic-ai-bear-using-chatgpt), the guide that got me interested in working with the bear.
