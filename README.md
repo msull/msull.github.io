@@ -101,6 +101,8 @@ the site and pushes it to the `gh-pages` branch.
 - `themes/plain/static/style.css`: colours and fonts are variables at the top of the file.
 - `themes/plain/templates/`: the HTML, one small file per page type.
 - `pelicanconf.py`: site name, tagline, header menu, footer links.
+- `publishconf.py`: settings for the published site only, such as the
+  [GoatCounter](https://www.goatcounter.com) page-view counter.
 
 ## Markdown notes
 

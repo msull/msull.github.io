@@ -12,6 +12,10 @@ RELATIVE_URLS = False
 FEED_ALL_ATOM = "feeds/all.atom.xml"
 CATEGORY_FEED_ATOM = "feeds/{slug}.atom.xml"
 
+# Page-view counts, at https://msull.goatcounter.com. Set only here, so local
+# previews are not counted.
+GOATCOUNTER = "msull"
+
 # Posts marked `Status: draft` show up in local preview but are never published.
 # The plugin does the same for the images and videos they attach.
 DRAFT_SAVE_AS = ""
