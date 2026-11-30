@@ -517,6 +517,14 @@ a.kind:hover {
   line-height: 1.5;
 }
 
+/* Line drawings in dark ink on a clear background turn to light ink in dark mode.
+   A dark-mode rule inside the SVG file is not enough: Safari ignores it in an <img>. */
+@media (prefers-color-scheme: dark) {
+  .prose img.ink {
+    filter: invert(1) hue-rotate(180deg);
+  }
+}
+
 .prose iframe {
   border: 0;
 }

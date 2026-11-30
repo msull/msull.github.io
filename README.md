@@ -73,6 +73,10 @@ For a caption, use a `<figure>`. The same works around a `<video>`:
 </figure>
 ```
 
+For a diagram or chart drawn in dark ink on a clear background, add `class="ink"`
+to the `<img>`. It then turns to light ink in dark mode. Draw the file for light
+mode only, with no dark-mode rule of its own.
+
 Files attached to a draft stay out of the published site along with the draft.
 
 Link to another post with `[text]({filename}other-post.md)`.

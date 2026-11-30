@@ -3,7 +3,6 @@
 <desc id="d">Six timelines on one scale of seconds, in three pairs, before and after. An ordinary short reply, before: the question whether the Operator already knows the answer, 0 to 1.17 s; then whether it is one for the Exchange, to 2.35; then the chat model writes the reply, to 3.54; first sound sent at 3.96. After: both questions and the reply start at 0; the reply is written by 1.28 and held until the slower question answers at 1.52; first sound sent at 1.80. One for the Exchange, before: the two questions end at 1.09 and 2.17, the holding line is written by 3.35, first sound sent at 3.76. After: the questions answer at 1.23 and 1.27, the reply asked early is thrown away at 1.27, the holding line is written by 2.57, first sound sent at 3.09. Answered from what it knows, before, from one spoken turn: the first question takes 2.60 s, the chat model writes an answer from the facts that is not said, to 4.99, then the reply, to 6.35; first sound sent at 6.39. After: the first question answers yes at 1.11, the Exchange question is drawn dashed, asked and then stopped, its time not logged; the reply asked early is thrown away, a new reply is written by 2.64, first sound sent at 3.19.</desc>
 <style>
 svg { color: #22201c; font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; }
-@media (prefers-color-scheme: dark) { svg { color: #e9e6df; } }
 text { fill: currentColor; stroke: none; }
 .t { font-size: 13.5px; font-weight: 600; }
 .l { font-size: 12.5px; }

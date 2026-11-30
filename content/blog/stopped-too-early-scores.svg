@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 482" role="img" aria-label="Three strip plots of the decision model's scores for stalls and natural stops, each with its threshold">
-<style>svg{color:#1d1c1a;font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif}@media (prefers-color-scheme:dark){svg{color:#e7e4de}}.t{font-size:13px;font-weight:600}.l{font-size:12px}.s{font-size:11px}.m{opacity:.65}</style>
+<style>svg{color:#1d1c1a;font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif}.t{font-size:13px;font-weight:600}.l{font-size:12px}.s{font-size:11px}.m{opacity:.65}</style>
 <g fill="currentColor" stroke="none">
 <text class="t" x="0" y="26">Nov 12, 15:57: the 20 sample endings the 90% was chosen from</text>
 <text class="l" x="136" y="71.0" text-anchor="end">the bear had stalled</text>
