@@ -56,6 +56,17 @@ On a test page with nine entries and 36 invented things to say to it, the 4B mod
 
 ## How the decisions fit into a turn
 
+The plush bear talks now too. Its mouth moves with the words and its arms lift the blanket.
+
+<figure>
+  <video controls playsinline preload="metadata" width="360" height="640" poster="{attach}georgie-bear-peek-a-boo-poster.jpg" aria-label="Georgie Bear plays peek-a-boo">
+    <source src="{attach}georgie-bear-peek-a-boo.mp4" type="video/mp4">
+    <track kind="captions" src="{attach}georgie-bear-peek-a-boo.vtt" srclang="en" label="English">
+    <a href="{attach}georgie-bear-peek-a-boo.mp4">Watch Georgie Bear play peek-a-boo (MP4)</a>
+  </video>
+  <figcaption>A quick game of peek-a-boo with the real bear. Nobody speaks between “I’m hiding right now” and “Peek-a-boo!” The bear takes that second turn by itself.</figcaption>
+</figure>
+
 These days the bear also has a line to Claude, which it thinks of as its big books. One turn looks like this.
 
 <figure>
