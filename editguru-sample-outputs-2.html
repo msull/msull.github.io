@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>EditGuru - Sample Outputs #2 · Sully's Page</title>
+<meta name="description" content="Bash❯ eg --model anthropic.claude-3-5-sonnet-20241022-v2:0 'examine the python files in this directory and then write a small markdown file named "notes.md"...">
+<meta name="author" content="Sully">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23b03d0c'/%3E%3Ctext x='16' y='23' font-family='system-ui,sans-serif' font-size='20' font-weight='700' text-anchor='middle' fill='white'%3ES%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="https://msull.github.io/theme/style.css">
+  <link rel="alternate" type="application/atom+xml" title="Sully's Page" href="https://msull.github.io/feeds/all.atom.xml">
+</head>
+<body>
+  <div class="site-band">
+    <header class="site-header">
+      <a class="site-title" href="https://msull.github.io/">Sully's Page</a>
+      <nav aria-label="Main">
+        <a href="https://msull.github.io/category/blog.html">Articles</a>
+        <a href="https://msull.github.io/category/snippets.html">Snippets</a>
+        <a href="https://msull.github.io/category/links.html">Links</a>
+        <a href="https://msull.github.io/pages/tools-and-toys.html">Tools</a>
+        <a href="https://msull.github.io/pages/about.html">About</a>
+      </nav>
+    </header>
+  </div>
+
+  <main>
+<article class="post">
+  <header class="post-header">
+    <p class="post-meta">
+      <time datetime="2025-03-14T09:53:00-07:00">March 14, 2025</time>
+      <a class="kind" href="https://msull.github.io/category/snippets.html">snippet</a>
+    </p>
+    <h1>EditGuru - Sample Outputs #2</h1>
+  </header>
+
+  <div class="prose">
+    <div class="highlight"><span class="filename">Bash</span><pre><span></span><code>❯<span class="w"> </span>eg<span class="w"> </span>--model<span class="w"> </span>anthropic.claude-3-5-sonnet-20241022-v2:0<span class="w"> </span><span class="s1">&#39;examine the python files in this directory and then write a small markdown file named &quot;notes.md&quot; that briefly covers the purpose of each module, along with an overall summary. slackbot.py is the main file to start with.&#39;</span><span class="w"> </span>--use-cwd<span class="w">  </span>-f<span class="w"> </span>--max-cost<span class="w"> </span>.25
+Task:<span class="w"> </span>examine<span class="w"> </span>the<span class="w"> </span>python<span class="w"> </span>files<span class="w"> </span><span class="k">in</span><span class="w"> </span>this<span class="w"> </span>directory<span class="w"> </span>and<span class="w"> </span><span class="k">then</span><span class="w"> </span>write<span class="w"> </span>a<span class="w"> </span>small<span class="w"> </span>markdown<span class="w"> </span>file<span class="w"> </span>named<span class="w"> </span><span class="s2">&quot;notes.md&quot;</span><span class="w"> </span>that<span class="w"> </span>briefly<span class="w"> </span>covers<span class="w"> </span>the<span class="w"> </span>purpose<span class="w"> </span>of<span class="w"> </span>each<span class="w"> </span>module,<span class="w"> </span>along
+with<span class="w"> </span>an<span class="w"> </span>overall<span class="w"> </span>summary.<span class="w"> </span>slackbot.py<span class="w"> </span>is<span class="w"> </span>the<span class="w"> </span>main<span class="w"> </span>file<span class="w"> </span>to<span class="w"> </span>start<span class="w"> </span>with.
+Generating<span class="w"> </span>a<span class="w"> </span>plan<span class="w"> </span>to<span class="w"> </span>accomplish<span class="w"> </span>this<span class="w"> </span>task...
+I<span class="s1">&#39;ll outline a plan to analyze the Python files and create documentation:</span>
+
+<span class="s1"> 1 First, use ListFiles to get all Python files in directory</span>
+<span class="s1">    • Set recursive=true to catch any in subdirectories</span>
+<span class="s1"> 2 Start with slackbot.py:</span>
+<span class="s1">    • Use ReadFile to examine its contents</span>
+<span class="s1">    • Note its main purpose and key functionality</span>
+<span class="s1"> 3 Examine each additional Python file found:</span>
+<span class="s1">    • Use ReadFile for each one</span>
+<span class="s1">    • Note their purposes and relationships to slackbot.py</span>
+<span class="s1">    • Keep track of key points for each module</span>
+<span class="s1"> 4 Create notes.md:</span>
+<span class="s1">    • Use WriteFile to create a new markdown file</span>
+<span class="s1">    • Structure will include:</span>
+<span class="s1">       • Brief overview section</span>
+<span class="s1">       • Section for each module with purpose/role</span>
+<span class="s1">       • Dependencies between modules if relevant</span>
+
+<span class="s1">Would you like me to proceed with this plan?</span>
+
+<span class="s1">────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────</span>
+<span class="s1">I have completed the task of examining the Python files and creating a documentation overview. The notes.md file has been created with a comprehensive summary</span>
+<span class="s1">of the project structure, including:</span>
+
+<span class="s1"> 1 A high-level overview of the Slackbot project</span>
+<span class="s1"> 2 Detailed descriptions of each core module:</span>
+<span class="s1">    • slackbot.py (main entry point and event handling)</span>
+<span class="s1">    • agent.py (AI agent functionality)</span>
+<span class="s1">    • api_helper.py (dataroomHQ API integration)</span>
+<span class="s1">    • tools.py (custom AI agent tools)</span>
+<span class="s1">    • utils.py (utility functions)</span>
+<span class="s1"> 3 Key features of the system</span>
+<span class="s1"> 4 Integration points with external services</span>
+
+<span class="s1">The documentation provides a clear picture of how the different components work together to create a Slack bot that interfaces with dataroomHQ&#39;</span>s<span class="w"> </span>platform,
+handles<span class="w"> </span>user<span class="w"> </span>interactions,<span class="w"> </span>and<span class="w"> </span>provides<span class="w"> </span>data<span class="w"> </span>analysis<span class="w"> </span>capabilities.
+
+Would<span class="w"> </span>you<span class="w"> </span>like<span class="w"> </span>me<span class="w"> </span>to<span class="w"> </span>make<span class="w"> </span>any<span class="w"> </span>adjustments<span class="w"> </span>to<span class="w"> </span>the<span class="w"> </span>documentation<span class="w"> </span>or<span class="w"> </span>provide<span class="w"> </span>additional<span class="w"> </span>details<span class="w"> </span>about<span class="w"> </span>specific<span class="w"> </span>components?
+Final<span class="w"> </span>Completion<span class="w"> </span>Input<span class="w"> </span>Tokens:<span class="w"> </span><span class="m">17627</span>
+Final<span class="w"> </span>Completion<span class="w"> </span>Cost:<span class="w"> </span><span class="m">0</span>.056
+Total<span class="w"> </span>Completions<span class="w"> </span>Made:<span class="w"> </span><span class="m">7</span>
+Total<span class="w"> </span>Completions<span class="w"> </span>Cost:<span class="w"> </span><span class="m">0</span>.2472
+Respond<span class="w"> </span>to<span class="w"> </span>llm<span class="w"> </span><span class="o">(</span>blank<span class="w"> </span>line<span class="w"> </span>to<span class="w"> </span>quit<span class="o">)</span>:
+</code></pre></div>
+  </div>
+
+  <footer class="post-footer">
+    <ul class="tags" aria-label="Tags">
+<li><a href="https://msull.github.io/tag/editguru.html">EditGuru</a></li>    </ul>
+
+    <nav class="post-nav" aria-label="More posts">
+<a rel="prev" href="https://msull.github.io/python-format-string-specifiers-a-quick-reference-guide.html"><span>← Older</span>Python Format String Specifiers - A Quick Reference Guide</a><a rel="next" href="https://msull.github.io/frozen-shoulder-recovery-deep-research.html"><span>Newer →</span>Frozen Shoulder Recovery - Deep Research</a>    </nav>
+  </footer>
+</article>
+  </main>
+
+  <footer class="site-footer">
+    <nav aria-label="Elsewhere">
+      <a href="https://github.com/msull/">GitHub</a>
+      <a href="https://www.linkedin.com/in/msullenberger/">LinkedIn</a>
+      <a href="https://msull.github.io/tags.html">Tags</a>
+      <a href="https://msull.github.io/archives.html">Archive</a>
+      <a href="https://msull.github.io/feeds/all.atom.xml">Feed</a>
+    </nav>
+  </footer>
+
+  <script src="https://msull.github.io/theme/site.js" defer></script>
+  <script data-goatcounter="https://msull.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</body>
+</html>

@@ -1,0 +1,126 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 482" role="img" aria-label="Three strip plots of the decision model's scores for stalls and natural stops, each with its threshold">
+<style>svg{color:#1d1c1a;font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif}.t{font-size:13px;font-weight:600}.l{font-size:12px}.s{font-size:11px}.m{opacity:.65}</style>
+<g fill="currentColor" stroke="none">
+<text class="t" x="0" y="26">Nov 12, 15:57: the 20 sample endings the 90% was chosen from</text>
+<text class="l" x="136" y="71.0" text-anchor="end">the bear had stalled</text>
+<text class="l" x="136" y="117.0" text-anchor="end">a natural stop</text>
+<line x1="150" y1="138" x2="690" y2="138" stroke="currentColor" stroke-width="1" opacity=".35"/>
+<line x1="150.0" y1="138" x2="150.0" y2="142" stroke="currentColor" stroke-width="1" opacity=".35"/>
+<text class="s m" x="150.0" y="154" text-anchor="middle">0%</text>
+<line x1="285.0" y1="138" x2="285.0" y2="142" stroke="currentColor" stroke-width="1" opacity=".35"/>
+<text class="s m" x="285.0" y="154" text-anchor="middle">25%</text>
+<line x1="420.0" y1="138" x2="420.0" y2="142" stroke="currentColor" stroke-width="1" opacity=".35"/>
+<text class="s m" x="420.0" y="154" text-anchor="middle">50%</text>
+<line x1="555.0" y1="138" x2="555.0" y2="142" stroke="currentColor" stroke-width="1" opacity=".35"/>
+<text class="s m" x="555.0" y="154" text-anchor="middle">75%</text>
+<line x1="690.0" y1="138" x2="690.0" y2="142" stroke="currentColor" stroke-width="1" opacity=".35"/>
+<text class="s m" x="690.0" y="154" text-anchor="middle">100%</text>
+<line x1="636.0" y1="38" x2="636.0" y2="138" stroke="currentColor" stroke-width="1.5" stroke-dasharray="4 3"/>
+<text class="s" x="631.0" y="45" text-anchor="end">acts at 90%</text>
+<circle cx="576.6" cy="67.0" r="4"/>
+<circle cx="646.8" cy="67.0" r="4"/>
+<circle cx="663.0" cy="67.0" r="4"/>
+<circle cx="668.4" cy="57.5" r="4"/>
+<circle cx="673.8" cy="67.0" r="4"/>
+<circle cx="679.2" cy="57.5" r="4"/>
+<circle cx="679.2" cy="76.5" r="4"/>
+<circle cx="684.6" cy="67.0" r="4"/>
+<circle cx="684.6" cy="48.0" r="4"/>
+<circle cx="166.2" cy="113.0" r="3.25" fill="none" stroke="currentColor" stroke-width="1.5"/>
+<circle cx="166.2" cy="103.5" r="3.25" fill="none" stroke="currentColor" stroke-width="1.5"/>
+<circle cx="171.6" cy="122.5" r="3.25" fill="none" stroke="currentColor" stroke-width="1.5"/>
+<circle cx="177.0" cy="113.0" r="3.25" fill="none" stroke="currentColor" stroke-width="1.5"/>
+<circle cx="182.4" cy="103.5" r="3.25" fill="none" stroke="currentColor" stroke-width="1.5"/>
+<circle cx="182.4" cy="122.5" r="3.25" fill="none" stroke="currentColor" stroke-width="1.5"/>
+<circle cx="187.8" cy="113.0" r="3.25" fill="none" stroke="currentColor" stroke-width="1.5"/>
+<circle cx="209.4" cy="113.0" r="3.25" fill="none" stroke="currentColor" stroke-width="1.5"/>
+<circle cx="214.8" cy="103.5" r="3.25" fill="none" stroke="currentColor" stroke-width="1.5"/>
+<circle cx="538.8" cy="113.0" r="3.25" fill="none" stroke="currentColor" stroke-width="1.5"/>
+<circle cx="609.0" cy="113.0" r="3.25" fill="none" stroke="currentColor" stroke-width="1.5"/>
+<text class="s" x="576.6" y="84.0" text-anchor="middle">79%</text>
+<text class="s" x="609.0" y="131.0" text-anchor="middle">85%</text>
+<text class="t" x="0" y="182">Nov 12, 17:09: 29 sample endings, question reworded, threshold moved to 85%</text>
+<text class="l" x="136" y="227.0" text-anchor="end">the bear had stalled</text>
+<text class="l" x="136" y="273.0" text-anchor="end">a natural stop</text>
+<line x1="150" y1="294" x2="690" y2="294" stroke="currentColor" stroke-width="1" opacity=".35"/>
+<line x1="150.0" y1="294" x2="150.0" y2="298" stroke="currentColor" stroke-width="1" opacity=".35"/>
+<text class="s m" x="150.0" y="310" text-anchor="middle">0%</text>
+<line x1="285.0" y1="294" x2="285.0" y2="298" stroke="currentColor" stroke-width="1" opacity=".35"/>
+<text class="s m" x="285.0" y="310" text-anchor="middle">25%</text>
+<line x1="420.0" y1="294" x2="420.0" y2="298" stroke="currentColor" stroke-width="1" opacity=".35"/>
+<text class="s m" x="420.0" y="310" text-anchor="middle">50%</text>
+<line x1="555.0" y1="294" x2="555.0" y2="298" stroke="currentColor" stroke-width="1" opacity=".35"/>
+<text class="s m" x="555.0" y="310" text-anchor="middle">75%</text>
+<line x1="690.0" y1="294" x2="690.0" y2="298" stroke="currentColor" stroke-width="1" opacity=".35"/>
+<text class="s m" x="690.0" y="310" text-anchor="middle">100%</text>
+<line x1="609.0" y1="194" x2="609.0" y2="294" stroke="currentColor" stroke-width="1.5" stroke-dasharray="4 3"/>
+<text class="s" x="604.0" y="201" text-anchor="end">acts at 85%</text>
+<circle cx="592.8" cy="223.0" r="4"/>
+<circle cx="614.4" cy="223.0" r="4"/>
+<circle cx="636.0" cy="223.0" r="4"/>
+<circle cx="636.0" cy="213.5" r="4"/>
+<circle cx="646.8" cy="223.0" r="4"/>
+<circle cx="652.2" cy="213.5" r="4"/>
+<circle cx="657.6" cy="223.0" r="4"/>
+<circle cx="663.0" cy="213.5" r="4"/>
+<circle cx="668.4" cy="223.0" r="4"/>
+<circle cx="673.8" cy="213.5" r="4"/>
+<circle cx="679.2" cy="223.0" r="4"/>
+<circle cx="160.8" cy="269.0" r="3.25" fill="none" stroke="currentColor" stroke-width="1.5"/>
+<circle cx="166.2" cy="259.5" r="3.25" fill="none" stroke="currentColor" stroke-width="1.5"/>
+<circle cx="171.6" cy="269.0" r="3.25" fill="none" stroke="currentColor" stroke-width="1.5"/>
+<circle cx="182.4" cy="269.0" r="3.25" fill="none" stroke="currentColor" stroke-width="1.5"/>
+<circle cx="187.8" cy="259.5" r="3.25" fill="none" stroke="currentColor" stroke-width="1.5"/>
+<circle cx="198.6" cy="269.0" r="3.25" fill="none" stroke="currentColor" stroke-width="1.5"/>
+<circle cx="225.6" cy="269.0" r="3.25" fill="none" stroke="currentColor" stroke-width="1.5"/>
+<circle cx="252.6" cy="269.0" r="3.25" fill="none" stroke="currentColor" stroke-width="1.5"/>
+<circle cx="258.0" cy="259.5" r="3.25" fill="none" stroke="currentColor" stroke-width="1.5"/>
+<circle cx="263.4" cy="269.0" r="3.25" fill="none" stroke="currentColor" stroke-width="1.5"/>
+<circle cx="290.4" cy="269.0" r="3.25" fill="none" stroke="currentColor" stroke-width="1.5"/>
+<circle cx="317.4" cy="269.0" r="3.25" fill="none" stroke="currentColor" stroke-width="1.5"/>
+<circle cx="382.2" cy="269.0" r="3.25" fill="none" stroke="currentColor" stroke-width="1.5"/>
+<circle cx="447.0" cy="269.0" r="3.25" fill="none" stroke="currentColor" stroke-width="1.5"/>
+<circle cx="474.0" cy="269.0" r="3.25" fill="none" stroke="currentColor" stroke-width="1.5"/>
+<circle cx="484.8" cy="269.0" r="3.25" fill="none" stroke="currentColor" stroke-width="1.5"/>
+<circle cx="544.2" cy="269.0" r="3.25" fill="none" stroke="currentColor" stroke-width="1.5"/>
+<circle cx="576.6" cy="269.0" r="3.25" fill="none" stroke="currentColor" stroke-width="1.5"/>
+<text class="s" x="592.8" y="240.0" text-anchor="middle">82%</text>
+<text class="s" x="576.6" y="287.0" text-anchor="middle">79%</text>
+<text class="t" x="0" y="338">Nov 13, 17:12: 19 new short conversations, same question, before that day's changes</text>
+<text class="l" x="136" y="383.0" text-anchor="end">the bear had stalled</text>
+<text class="l" x="136" y="429.0" text-anchor="end">a natural stop</text>
+<line x1="150" y1="450" x2="690" y2="450" stroke="currentColor" stroke-width="1" opacity=".35"/>
+<line x1="150.0" y1="450" x2="150.0" y2="454" stroke="currentColor" stroke-width="1" opacity=".35"/>
+<text class="s m" x="150.0" y="466" text-anchor="middle">0%</text>
+<line x1="285.0" y1="450" x2="285.0" y2="454" stroke="currentColor" stroke-width="1" opacity=".35"/>
+<text class="s m" x="285.0" y="466" text-anchor="middle">25%</text>
+<line x1="420.0" y1="450" x2="420.0" y2="454" stroke="currentColor" stroke-width="1" opacity=".35"/>
+<text class="s m" x="420.0" y="466" text-anchor="middle">50%</text>
+<line x1="555.0" y1="450" x2="555.0" y2="454" stroke="currentColor" stroke-width="1" opacity=".35"/>
+<text class="s m" x="555.0" y="466" text-anchor="middle">75%</text>
+<line x1="690.0" y1="450" x2="690.0" y2="454" stroke="currentColor" stroke-width="1" opacity=".35"/>
+<text class="s m" x="690.0" y="466" text-anchor="middle">100%</text>
+<line x1="609.0" y1="350" x2="609.0" y2="450" stroke="currentColor" stroke-width="1.5" stroke-dasharray="4 3"/>
+<text class="s" x="604.0" y="357" text-anchor="end">acts at 85%</text>
+<circle cx="619.8" cy="379.0" r="4"/>
+<circle cx="625.2" cy="369.5" r="4"/>
+<circle cx="646.8" cy="379.0" r="4"/>
+<circle cx="652.2" cy="369.5" r="4"/>
+<circle cx="657.6" cy="379.0" r="4"/>
+<circle cx="663.0" cy="369.5" r="4"/>
+<circle cx="668.4" cy="379.0" r="4"/>
+<circle cx="668.4" cy="388.5" r="4"/>
+<circle cx="274.2" cy="425.0" r="3.25" fill="none" stroke="currentColor" stroke-width="1.5"/>
+<circle cx="366.0" cy="425.0" r="3.25" fill="none" stroke="currentColor" stroke-width="1.5"/>
+<circle cx="414.6" cy="425.0" r="3.25" fill="none" stroke="currentColor" stroke-width="1.5"/>
+<circle cx="490.2" cy="425.0" r="3.25" fill="none" stroke="currentColor" stroke-width="1.5"/>
+<circle cx="587.4" cy="425.0" r="3.25" fill="none" stroke="currentColor" stroke-width="1.5"/>
+<circle cx="587.4" cy="415.5" r="3.25" fill="none" stroke="currentColor" stroke-width="1.5"/>
+<circle cx="609.0" cy="425.0" r="3.25" fill="none" stroke="currentColor" stroke-width="1.5"/>
+<circle cx="614.4" cy="415.5" r="3.25" fill="none" stroke="currentColor" stroke-width="1.5"/>
+<circle cx="619.8" cy="425.0" r="3.25" fill="none" stroke="currentColor" stroke-width="1.5"/>
+<circle cx="625.2" cy="415.5" r="3.25" fill="none" stroke="currentColor" stroke-width="1.5"/>
+<circle cx="657.6" cy="425.0" r="3.25" fill="none" stroke="currentColor" stroke-width="1.5"/>
+<text class="s" x="614.8" y="396.0" text-anchor="start">87%</text>
+<text class="s" x="657.6" y="443.0" text-anchor="middle">94%</text>
+</g></svg>

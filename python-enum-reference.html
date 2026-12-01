@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Python Enum Reference · Sully's Page</title>
+<meta name="description" content="I am always forgetting the particulars of this, so here is a quick reminder. Pythonfrom enum import Enum class EnumTesting(str, Enum): a = "a" b = "b" a =...">
+<meta name="author" content="Sully">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23b03d0c'/%3E%3Ctext x='16' y='23' font-family='system-ui,sans-serif' font-size='20' font-weight='700' text-anchor='middle' fill='white'%3ES%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="https://msull.github.io/theme/style.css">
+  <link rel="alternate" type="application/atom+xml" title="Sully's Page" href="https://msull.github.io/feeds/all.atom.xml">
+</head>
+<body>
+  <div class="site-band">
+    <header class="site-header">
+      <a class="site-title" href="https://msull.github.io/">Sully's Page</a>
+      <nav aria-label="Main">
+        <a href="https://msull.github.io/category/blog.html">Articles</a>
+        <a href="https://msull.github.io/category/snippets.html">Snippets</a>
+        <a href="https://msull.github.io/category/links.html">Links</a>
+        <a href="https://msull.github.io/pages/tools-and-toys.html">Tools</a>
+        <a href="https://msull.github.io/pages/about.html">About</a>
+      </nav>
+    </header>
+  </div>
+
+  <main>
+<article class="post">
+  <header class="post-header">
+    <p class="post-meta">
+      <time datetime="2025-06-05T11:36:00-07:00">June 5, 2025</time>
+      <a class="kind" href="https://msull.github.io/category/snippets.html">snippet</a>
+    </p>
+    <h1>Python Enum Reference</h1>
+  </header>
+
+  <div class="prose">
+    <p>I am always forgetting the particulars of this, so here is a quick reminder.</p>
+<div class="highlight"><span class="filename">Python</span><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">enum</span><span class="w"> </span><span class="kn">import</span> <span class="n">Enum</span>
+
+
+<span class="k">class</span><span class="w"> </span><span class="nc">EnumTesting</span><span class="p">(</span><span class="nb">str</span><span class="p">,</span> <span class="n">Enum</span><span class="p">):</span>
+    <span class="n">a</span> <span class="o">=</span> <span class="s2">&quot;a&quot;</span>
+    <span class="n">b</span> <span class="o">=</span> <span class="s2">&quot;b&quot;</span>
+
+
+<span class="n">a</span> <span class="o">=</span> <span class="s2">&quot;a&quot;</span>
+<span class="n">b</span> <span class="o">=</span> <span class="s2">&quot;bad&quot;</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="n">EnumTesting</span><span class="p">(</span><span class="n">a</span><span class="p">))</span>  <span class="c1"># Enumtesting.a</span>
+<span class="k">try</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">EnumTesting</span><span class="p">(</span><span class="n">b</span><span class="p">))</span>
+    <span class="k">assert</span> <span class="kc">False</span>
+<span class="k">except</span> <span class="ne">ValueError</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Got error&quot;</span><span class="p">)</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="n">EnumTesting</span><span class="p">[</span><span class="n">a</span><span class="p">])</span>  <span class="c1"># Enumtesting.a</span>
+<span class="k">try</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">EnumTesting</span><span class="p">[</span><span class="n">b</span><span class="p">])</span>
+    <span class="k">assert</span> <span class="kc">False</span>
+<span class="k">except</span> <span class="ne">KeyError</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Got error&quot;</span><span class="p">)</span>
+
+
+<span class="nb">print</span><span class="p">(</span><span class="n">EnumTesting</span><span class="p">(</span><span class="n">EnumTesting</span><span class="o">.</span><span class="n">a</span><span class="p">))</span>  <span class="c1"># Enumtesting.a</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">EnumTesting</span><span class="p">[</span><span class="n">EnumTesting</span><span class="o">.</span><span class="n">a</span><span class="p">])</span>  <span class="c1"># Enumtesting.a</span>
+</code></pre></div>
+  </div>
+
+  <footer class="post-footer">
+    <ul class="tags" aria-label="Tags">
+<li><a href="https://msull.github.io/tag/python.html">python</a></li><li><a href="https://msull.github.io/tag/guides.html">guides</a></li>    </ul>
+
+    <nav class="post-nav" aria-label="More posts">
+<a rel="prev" href="https://msull.github.io/frozen-shoulder-recovery-deep-research.html"><span>← Older</span>Frozen Shoulder Recovery - Deep Research</a><a rel="next" href="https://msull.github.io/dynamodb-with-automatic-blob-fields-in-s3.html"><span>Newer →</span>DynamoDB with Automatic Blob Fields in S3</a>    </nav>
+  </footer>
+</article>
+  </main>
+
+  <footer class="site-footer">
+    <nav aria-label="Elsewhere">
+      <a href="https://github.com/msull/">GitHub</a>
+      <a href="https://www.linkedin.com/in/msullenberger/">LinkedIn</a>
+      <a href="https://msull.github.io/tags.html">Tags</a>
+      <a href="https://msull.github.io/archives.html">Archive</a>
+      <a href="https://msull.github.io/feeds/all.atom.xml">Feed</a>
+    </nav>
+  </footer>
+
+  <script src="https://msull.github.io/theme/site.js" defer></script>
+  <script data-goatcounter="https://msull.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</body>
+</html>

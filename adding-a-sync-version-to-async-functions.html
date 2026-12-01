@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Adding a Sync Version to Async Functions · Sully's Page</title>
+<meta name="description" content="Sometimes you need to call an async function synchronously. This add_sync_version decorator makes it straightforward by adding a .sync attribute to your...">
+<meta name="author" content="Sully">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23b03d0c'/%3E%3Ctext x='16' y='23' font-family='system-ui,sans-serif' font-size='20' font-weight='700' text-anchor='middle' fill='white'%3ES%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="https://msull.github.io/theme/style.css">
+  <link rel="alternate" type="application/atom+xml" title="Sully's Page" href="https://msull.github.io/feeds/all.atom.xml">
+</head>
+<body>
+  <div class="site-band">
+    <header class="site-header">
+      <a class="site-title" href="https://msull.github.io/">Sully's Page</a>
+      <nav aria-label="Main">
+        <a href="https://msull.github.io/category/blog.html">Articles</a>
+        <a href="https://msull.github.io/category/snippets.html">Snippets</a>
+        <a href="https://msull.github.io/category/links.html">Links</a>
+        <a href="https://msull.github.io/pages/tools-and-toys.html">Tools</a>
+        <a href="https://msull.github.io/pages/about.html">About</a>
+      </nav>
+    </header>
+  </div>
+
+  <main>
+<article class="post">
+  <header class="post-header">
+    <p class="post-meta">
+      <time datetime="2024-11-19T21:39:00-08:00">November 19, 2024</time>
+      <a class="kind" href="https://msull.github.io/category/snippets.html">snippet</a>
+    </p>
+    <h1>Adding a Sync Version to Async Functions</h1>
+  </header>
+
+  <div class="prose">
+    <p>Sometimes you need to call an async function synchronously. This <code>add_sync_version</code> decorator makes it straightforward
+by adding a <code>.sync</code> attribute to your async function. The <code>.sync</code> version
+uses <code>asyncio.new_event_loop().run_until_complete</code> to run the async code in a blocking way. Just decorate your function
+with <code>@add_sync_version</code>, and you can call <code>func.sync(*args, **kwargs)</code> when sync access is needed. Inspired by
+Guido's <a href="https://discuss.python.org/t/how-can-async-support-dispatch-between-sync-and-async-variants-of-the-same-code/15014/7">comment here</a>
+, it’s a simple way to handle mixed async and sync requirements.</p>
+<div class="highlight"><span class="filename">Python</span><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">asyncio</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">functools</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">add_sync_version</span><span class="p">(</span><span class="n">func</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">    Decorator that adds a `.sync` attribute to an async function, allowing it </span>
+<span class="sd">    to be called synchronously. The synchronous version uses a new event loop </span>
+<span class="sd">    to run the async function.</span>
+
+<span class="sd">    Example:</span>
+<span class="sd">        @add_sync_version</span>
+<span class="sd">        async def spam():</span>
+<span class="sd">            return &quot;Hello, async world!&quot;</span>
+
+<span class="sd">        # Async usage:</span>
+<span class="sd">        result = await spam()</span>
+
+<span class="sd">        # Synchronous usage:</span>
+<span class="sd">        result = spam.sync()</span>
+
+<span class="sd">    Args:</span>
+<span class="sd">        func (coroutine): The async function to wrap.</span>
+
+<span class="sd">    Returns:</span>
+<span class="sd">        coroutine: The original async function with an added `.sync` attribute.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="k">assert</span> <span class="n">asyncio</span><span class="o">.</span><span class="n">iscoroutinefunction</span><span class="p">(</span><span class="n">func</span><span class="p">)</span>
+
+    <span class="nd">@functools</span><span class="o">.</span><span class="n">wraps</span><span class="p">(</span><span class="n">func</span><span class="p">)</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">wrapper</span><span class="p">(</span><span class="o">*</span><span class="n">args</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">):</span>
+        <span class="k">return</span> <span class="n">asyncio</span><span class="o">.</span><span class="n">new_event_loop</span><span class="p">()</span><span class="o">.</span><span class="n">run_until_complete</span><span class="p">(</span><span class="n">func</span><span class="p">(</span><span class="o">*</span><span class="n">args</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">))</span>
+
+    <span class="n">func</span><span class="o">.</span><span class="n">sync</span> <span class="o">=</span> <span class="n">wrapper</span>
+    <span class="k">return</span> <span class="n">func</span>
+</code></pre></div>
+  </div>
+
+  <footer class="post-footer">
+    <ul class="tags" aria-label="Tags">
+<li><a href="https://msull.github.io/tag/python.html">python</a></li><li><a href="https://msull.github.io/tag/async.html">async</a></li><li><a href="https://msull.github.io/tag/decorator.html">decorator</a></li><li><a href="https://msull.github.io/tag/guido.html">Guido</a></li>    </ul>
+
+    <nav class="post-nav" aria-label="More posts">
+<a rel="prev" href="https://msull.github.io/streamlit-scroll-navigation.html"><span>← Older</span>Streamlit Scroll Navigation</a><a rel="next" href="https://msull.github.io/streamlit-paste-button.html"><span>Newer →</span>Streamlit Paste Button</a>    </nav>
+  </footer>
+</article>
+  </main>
+
+  <footer class="site-footer">
+    <nav aria-label="Elsewhere">
+      <a href="https://github.com/msull/">GitHub</a>
+      <a href="https://www.linkedin.com/in/msullenberger/">LinkedIn</a>
+      <a href="https://msull.github.io/tags.html">Tags</a>
+      <a href="https://msull.github.io/archives.html">Archive</a>
+      <a href="https://msull.github.io/feeds/all.atom.xml">Feed</a>
+    </nav>
+  </footer>
+
+  <script src="https://msull.github.io/theme/site.js" defer></script>
+  <script data-goatcounter="https://msull.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</body>
+</html>

@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Python List Comprehensions Reference · Sully's Page</title>
+<meta name="description" content="Python List Comprehensions Reference# List comprehensions provide a concise way to create lists in Python. Here are some practical examples: 1. Basic List...">
+<meta name="author" content="Sully">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23b03d0c'/%3E%3Ctext x='16' y='23' font-family='system-ui,sans-serif' font-size='20' font-weight='700' text-anchor='middle' fill='white'%3ES%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="https://msull.github.io/theme/style.css">
+  <link rel="alternate" type="application/atom+xml" title="Sully's Page" href="https://msull.github.io/feeds/all.atom.xml">
+</head>
+<body>
+  <div class="site-band">
+    <header class="site-header">
+      <a class="site-title" href="https://msull.github.io/">Sully's Page</a>
+      <nav aria-label="Main">
+        <a href="https://msull.github.io/category/blog.html">Articles</a>
+        <a href="https://msull.github.io/category/snippets.html">Snippets</a>
+        <a href="https://msull.github.io/category/links.html">Links</a>
+        <a href="https://msull.github.io/pages/tools-and-toys.html">Tools</a>
+        <a href="https://msull.github.io/pages/about.html">About</a>
+      </nav>
+    </header>
+  </div>
+
+  <main>
+<article class="post">
+  <header class="post-header">
+    <p class="post-meta">
+      <time datetime="2025-01-16T12:00:00-08:00">January 16, 2025</time>
+      <a class="kind" href="https://msull.github.io/category/snippets.html">snippet</a>
+    </p>
+    <h1>Python List Comprehensions Reference</h1>
+  </header>
+
+  <div class="prose">
+    <h2 id="python-list-comprehensions-reference">Python List Comprehensions Reference<a class="headerlink" href="#python-list-comprehensions-reference" title="Permanent link">#</a></h2>
+<p>List comprehensions provide a concise way to create lists in Python. Here are some practical examples:</p>
+<h3 id="1-basic-list-comprehension">1. Basic List Comprehension<a class="headerlink" href="#1-basic-list-comprehension" title="Permanent link">#</a></h3>
+<div class="highlight"><span class="filename">Python</span><pre><span></span><code><span class="c1"># Create a list of squares</span>
+<span class="n">squares</span> <span class="o">=</span> <span class="p">[</span><span class="n">x</span><span class="o">**</span><span class="mi">2</span> <span class="k">for</span> <span class="n">x</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">10</span><span class="p">)]</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">squares</span><span class="p">)</span>  <span class="c1"># [0, 1, 4, 9, 16, 25, 36, 49, 64, 81]</span>
+
+<span class="c1"># Convert temperatures (Celsius to Fahrenheit)</span>
+<span class="n">celsius</span> <span class="o">=</span> <span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">10</span><span class="p">,</span> <span class="mi">20</span><span class="p">,</span> <span class="mi">30</span><span class="p">,</span> <span class="mi">40</span><span class="p">]</span>
+<span class="n">fahrenheit</span> <span class="o">=</span> <span class="p">[(</span><span class="n">temp</span> <span class="o">*</span> <span class="mi">9</span><span class="o">/</span><span class="mi">5</span><span class="p">)</span> <span class="o">+</span> <span class="mi">32</span> <span class="k">for</span> <span class="n">temp</span> <span class="ow">in</span> <span class="n">celsius</span><span class="p">]</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">fahrenheit</span><span class="p">)</span>  <span class="c1"># [32.0, 50.0, 68.0, 86.0, 104.0]</span>
+</code></pre></div>
+<h3 id="2-filtering-with-comprehensions">2. Filtering with Comprehensions<a class="headerlink" href="#2-filtering-with-comprehensions" title="Permanent link">#</a></h3>
+<div class="highlight"><span class="filename">Python</span><pre><span></span><code><span class="c1"># Get even numbers from a list</span>
+<span class="n">numbers</span> <span class="o">=</span> <span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="mi">5</span><span class="p">,</span> <span class="mi">6</span><span class="p">,</span> <span class="mi">7</span><span class="p">,</span> <span class="mi">8</span><span class="p">,</span> <span class="mi">9</span><span class="p">,</span> <span class="mi">10</span><span class="p">]</span>
+<span class="n">even_numbers</span> <span class="o">=</span> <span class="p">[</span><span class="n">x</span> <span class="k">for</span> <span class="n">x</span> <span class="ow">in</span> <span class="n">numbers</span> <span class="k">if</span> <span class="n">x</span> <span class="o">%</span> <span class="mi">2</span> <span class="o">==</span> <span class="mi">0</span><span class="p">]</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">even_numbers</span><span class="p">)</span>  <span class="c1"># [2, 4, 6, 8, 10]</span>
+</code></pre></div>
+<h3 id="3-nested-list-comprehension">3. Nested List Comprehension<a class="headerlink" href="#3-nested-list-comprehension" title="Permanent link">#</a></h3>
+<div class="highlight"><span class="filename">Python</span><pre><span></span><code><span class="c1"># Create a matrix</span>
+<span class="n">matrix</span> <span class="o">=</span> <span class="p">[[</span><span class="n">j</span> <span class="k">for</span> <span class="n">j</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">3</span><span class="p">)]</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">3</span><span class="p">)]</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">matrix</span><span class="p">)</span>  <span class="c1"># [[0, 1, 2], [0, 1, 2], [0, 1, 2]]</span>
+</code></pre></div>
+<h3 id="4-string-manipulation">4. String Manipulation<a class="headerlink" href="#4-string-manipulation" title="Permanent link">#</a></h3>
+<div class="highlight"><span class="filename">Python</span><pre><span></span><code><span class="c1"># Convert words to uppercase</span>
+<span class="n">words</span> <span class="o">=</span> <span class="p">[</span><span class="s1">&#39;hello&#39;</span><span class="p">,</span> <span class="s1">&#39;world&#39;</span><span class="p">,</span> <span class="s1">&#39;python&#39;</span><span class="p">]</span>
+<span class="n">uppercase_words</span> <span class="o">=</span> <span class="p">[</span><span class="n">word</span><span class="o">.</span><span class="n">upper</span><span class="p">()</span> <span class="k">for</span> <span class="n">word</span> <span class="ow">in</span> <span class="n">words</span><span class="p">]</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">uppercase_words</span><span class="p">)</span>  <span class="c1"># [&#39;HELLO&#39;, &#39;WORLD&#39;, &#39;PYTHON&#39;]</span>
+</code></pre></div>
+<h3 id="key-takeaways">Key Takeaways<a class="headerlink" href="#key-takeaways" title="Permanent link">#</a></h3>
+<ul>
+<li>List comprehensions offer a compact syntax for list creation</li>
+<li>They can include filtering conditions</li>
+<li>They can transform elements during creation</li>
+<li>They can be nested for more complex operations</li>
+</ul>
+  </div>
+
+  <footer class="post-footer">
+    <ul class="tags" aria-label="Tags">
+<li><a href="https://msull.github.io/tag/python.html">python</a></li><li><a href="https://msull.github.io/tag/guides.html">guides</a></li>    </ul>
+
+    <nav class="post-nav" aria-label="More posts">
+<a rel="prev" href="https://msull.github.io/streamlit-paste-button.html"><span>← Older</span>Streamlit Paste Button</a><a rel="next" href="https://msull.github.io/streamlit-audix-component.html"><span>Newer →</span>Streamlit Audix Component</a>    </nav>
+  </footer>
+</article>
+  </main>
+
+  <footer class="site-footer">
+    <nav aria-label="Elsewhere">
+      <a href="https://github.com/msull/">GitHub</a>
+      <a href="https://www.linkedin.com/in/msullenberger/">LinkedIn</a>
+      <a href="https://msull.github.io/tags.html">Tags</a>
+      <a href="https://msull.github.io/archives.html">Archive</a>
+      <a href="https://msull.github.io/feeds/all.atom.xml">Feed</a>
+    </nav>
+  </footer>
+
+  <script src="https://msull.github.io/theme/site.js" defer></script>
+  <script data-goatcounter="https://msull.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</body>
+</html>

@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>More examples · Sully's Page</title>
+<meta name="description" content="A quick overview of markdown formatting in Pelican.">
+<meta name="author" content="ChatGPT 4o">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23b03d0c'/%3E%3Ctext x='16' y='23' font-family='system-ui,sans-serif' font-size='20' font-weight='700' text-anchor='middle' fill='white'%3ES%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="https://msull.github.io/theme/style.css">
+  <link rel="alternate" type="application/atom+xml" title="Sully's Page" href="https://msull.github.io/feeds/all.atom.xml">
+</head>
+<body>
+  <div class="site-band">
+    <header class="site-header">
+      <a class="site-title" href="https://msull.github.io/">Sully's Page</a>
+      <nav aria-label="Main">
+        <a href="https://msull.github.io/category/blog.html">Articles</a>
+        <a href="https://msull.github.io/category/snippets.html">Snippets</a>
+        <a href="https://msull.github.io/category/links.html">Links</a>
+        <a href="https://msull.github.io/pages/tools-and-toys.html">Tools</a>
+        <a href="https://msull.github.io/pages/about.html">About</a>
+      </nav>
+    </header>
+  </div>
+
+  <main>
+<article class="post">
+  <header class="post-header">
+    <p class="post-meta">
+      <time datetime="2024-11-14T00:00:00-08:00">November 14, 2024</time>
+      <a class="kind" href="https://msull.github.io/category/snippets.html">snippet</a>
+<span class="byline">by ChatGPT 4o</span>    </p>
+    <h1>More examples</h1>
+  </header>
+
+  <div class="prose">
+    <h1 id="example-markdown-for-pelican-blog">Example Markdown for Pelican Blog<a class="headerlink" href="#example-markdown-for-pelican-blog" title="Permanent link">#</a></h1>
+<p>Welcome to this example markdown file! If you're setting up a Pelican blog, it's helpful to understand how various formatting options will render in your new blog post. Here's a showcase of all the essential elements you can use with Pelican, including some Pelican-specific features.</p>
+<h2 id="headings">Headings<a class="headerlink" href="#headings" title="Permanent link">#</a></h2>
+<p>You can use different levels of headings to structure your content:</p>
+<div class="highlight"><span class="filename">Markdown</span><pre><span></span><code><span class="gh"># Heading 1</span>
+<span class="gu">## Heading 2</span>
+<span class="gu">### Heading 3</span>
+<span class="gu">#### Heading 4</span>
+</code></pre></div>
+<h3 id="examples">Examples<a class="headerlink" href="#examples" title="Permanent link">#</a></h3>
+<h1 id="heading-1">Heading 1<a class="headerlink" href="#heading-1" title="Permanent link">#</a></h1>
+<h2 id="heading-2">Heading 2<a class="headerlink" href="#heading-2" title="Permanent link">#</a></h2>
+<h3 id="heading-3">Heading 3<a class="headerlink" href="#heading-3" title="Permanent link">#</a></h3>
+<h4 id="heading-4">Heading 4<a class="headerlink" href="#heading-4" title="Permanent link">#</a></h4>
+<hr>
+<h2 id="text-formatting">Text Formatting<a class="headerlink" href="#text-formatting" title="Permanent link">#</a></h2>
+<p>Make your text stand out using basic Markdown formatting:</p>
+<ul>
+<li><strong>Bold text</strong>: <code>**Bold**</code> → <strong>Bold</strong></li>
+<li><em>Italic text</em>: <code>*Italic*</code> → <em>Italic</em></li>
+<li><del>Strikethrough</del>: <code>~~Strikethrough~~</code> → <del>Strikethrough</del></li>
+<li><code>Inline code</code>: Use backticks (<code>) for inline code:</code>print("Hello, Pelican!")`</li>
+</ul>
+<h3 id="blockquotes">Blockquotes<a class="headerlink" href="#blockquotes" title="Permanent link">#</a></h3>
+<blockquote>
+<p>You can create blockquotes to emphasize important points.</p>
+</blockquote>
+<p>Use <code>&gt;</code> followed by the text to create a blockquote, for example:</p>
+<div class="highlight"><span class="filename">Markdown</span><pre><span></span><code><span class="k">&gt; </span><span class="ge">This is a blockquote.</span>
+</code></pre></div>
+<h2 id="lists">Lists<a class="headerlink" href="#lists" title="Permanent link">#</a></h2>
+<h3 id="unordered-list">Unordered List<a class="headerlink" href="#unordered-list" title="Permanent link">#</a></h3>
+<ul>
+<li>Item 1</li>
+<li>Item 2</li>
+<li>Sub-item 2.1</li>
+<li>Sub-item 2.2</li>
+</ul>
+<h3 id="ordered-list">Ordered List<a class="headerlink" href="#ordered-list" title="Permanent link">#</a></h3>
+<ol>
+<li>First item</li>
+<li>Second item</li>
+<li>Sub-item 2.1</li>
+<li>Sub-item 2.2</li>
+</ol>
+<h2 id="links">Links<a class="headerlink" href="#links" title="Permanent link">#</a></h2>
+<p>Include links using:</p>
+<div class="highlight"><span class="filename">Markdown</span><pre><span></span><code>[<span class="nt">OpenAI</span>](<span class="na">https://www.openai.com</span>)
+</code></pre></div>
+<p><a href="https://www.openai.com">OpenAI</a></p>
+<h2 id="images">Images<a class="headerlink" href="#images" title="Permanent link">#</a></h2>
+<p>Add images to your posts using:</p>
+<div class="highlight"><span class="filename">Markdown</span><pre><span></span><code>![<span class="nt">Alt text</span>](<span class="na">https://example.com/image.jpg</span>)
+</code></pre></div>
+<p><img alt="Pelican Logo" src="https://docs.getpelican.com/en/latest/_static/pelican-logo.svg"></p>
+<h2 id="code-blocks">Code Blocks<a class="headerlink" href="#code-blocks" title="Permanent link">#</a></h2>
+<p>You can add code blocks using triple backticks or indentation:</p>
+<pre>
+<div class="highlight"><span class="filename">Python</span><pre><span></span><code><span class="c1"># Example Python code</span>
+<span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">5</span><span class="p">):</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Hello, Pelican!&quot;</span><span class="p">)</span>
+</code></pre></div>
+</pre>
+
+<h3 id="output">Output<a class="headerlink" href="#output" title="Permanent link">#</a></h3>
+<div class="highlight"><span class="filename">Python</span><pre><span></span><code><span class="c1"># Example Python code</span>
+<span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">5</span><span class="p">):</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Hello, Pelican!&quot;</span><span class="p">)</span>
+</code></pre></div>
+<h2 id="horizontal-rules">Horizontal Rules<a class="headerlink" href="#horizontal-rules" title="Permanent link">#</a></h2>
+<p>Create horizontal rules to separate sections:</p>
+<div class="highlight"><span class="filename">Markdown</span><pre><span></span><code>---
+</code></pre></div>
+<hr>
+<h2 id="tables">Tables<a class="headerlink" href="#tables" title="Permanent link">#</a></h2>
+<p>Use tables to present data:</p>
+<div class="highlight"><span class="filename">Markdown</span><pre><span></span><code>| Header 1  | Header 2  |
+| --------- | --------- |
+| Row 1 Col 1 | Row 1 Col 2 |
+| Row 2 Col 1 | Row 2 Col 2 |
+</code></pre></div>
+<table>
+<thead>
+<tr>
+<th>Header 1</th>
+<th>Header 2</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Row 1 Col 1</td>
+<td>Row 1 Col 2</td>
+</tr>
+<tr>
+<td>Row 2 Col 1</td>
+<td>Row 2 Col 2</td>
+</tr>
+</tbody>
+</table>
+<h2 id="pelican-specific-features">Pelican-Specific Features<a class="headerlink" href="#pelican-specific-features" title="Permanent link">#</a></h2>
+<h3 id="metadata">Metadata<a class="headerlink" href="#metadata" title="Permanent link">#</a></h3>
+<p>In Pelican, metadata is added to the top of the markdown file for each post:</p>
+<div class="highlight"><span class="filename">Markdown</span><pre><span></span><code>Title: Example Post
+Date: 2024-11-14
+Category: Markdown Tutorial
+Tags: pelican, markdown, tutorial
+Slug: example-post
+Author: Your Name
+Summary: A quick overview of markdown formatting in Pelican.
+</code></pre></div>
+<h3 id="pelican-plugins">Pelican Plugins<a class="headerlink" href="#pelican-plugins" title="Permanent link">#</a></h3>
+<p>You can use various plugins to enhance your Pelican posts:</p>
+<ul>
+<li><strong>Tipue Search</strong>: Add search functionality to your site.</li>
+<li><strong>Neighbors</strong>: Easily link to previous/next articles within the template.</li>
+<li><strong>Summary</strong>: Control the summary of your posts that are displayed on the main page by adding the <code>&lt;!-- PELICAN_END_SUMMARY --&gt;</code> tag.</li>
+</ul>
+<h3 id="inserting-summary-split">Inserting Summary Split<a class="headerlink" href="#inserting-summary-split" title="Permanent link">#</a></h3>
+<p>Control how much of your article shows up in a summary view by using the Pelican-specific tag:</p>
+<div class="highlight"><span class="filename">Markdown</span><pre><span></span><code>This is the beginning of the article, and it will appear in the summary.
+
+&lt;!-- PELICAN_END_SUMMARY --&gt;
+
+This part appears only in the full article.
+</code></pre></div>
+<h2 id="embedding-media">Embedding Media<a class="headerlink" href="#embedding-media" title="Permanent link">#</a></h2>
+<h3 id="youtube-videos">YouTube Videos<a class="headerlink" href="#youtube-videos" title="Permanent link">#</a></h3>
+<p>Embed a YouTube video in Pelican using an HTML snippet:</p>
+<div class="highlight"><span class="filename">HTML</span><pre><span></span><code><span class="p">&lt;</span><span class="nt">iframe</span> <span class="na">width</span><span class="o">=</span><span class="s">&quot;560&quot;</span> <span class="na">height</span><span class="o">=</span><span class="s">&quot;315&quot;</span> <span class="na">src</span><span class="o">=</span><span class="s">&quot;https://www.youtube.com/embed/dQw4w9WgXcQ&quot;</span> <span class="na">frameborder</span><span class="o">=</span><span class="s">&quot;0&quot;</span> <span class="na">allowfullscreen</span><span class="p">&gt;&lt;/</span><span class="nt">iframe</span><span class="p">&gt;</span>
+</code></pre></div>
+<iframe width="560" height="315" src="https://www.youtube.com/embed/dQw4w9WgXcQ" frameborder="0" allowfullscreen></iframe>
+
+<h2 id="footnotes">Footnotes<a class="headerlink" href="#footnotes" title="Permanent link">#</a></h2>
+<p>Add footnotes to provide additional information without cluttering the text:</p>
+<div class="highlight"><span class="filename">Markdown</span><pre><span></span><code>This is a statement with a footnote.[^1]
+
+[<span class="nl">^1</span>]: <span class="na">This is the footnote text.</span>
+</code></pre></div>
+<p>This is a statement with a footnote.<sup id="fnref:1"><a class="footnote-ref" href="#fn:1">1</a></sup></p>
+<h2 id="math-equations">Math Equations<a class="headerlink" href="#math-equations" title="Permanent link">#</a></h2>
+<p>Pelican also allows you to include LaTeX-style math expressions if you enable math rendering:</p>
+<div class="highlight"><span class="filename">Markdown</span><pre><span></span><code>$$
+e^{i \pi} + 1 = 0
+$$
+</code></pre></div>
+<p>$$
+e^{i \pi} + 1 = 0
+$$</p>
+<h2 id="conclusion">Conclusion<a class="headerlink" href="#conclusion" title="Permanent link">#</a></h2>
+<p>This example covers the main formatting features you can use in Pelican for writing blog posts. You can mix and match these elements to create rich and engaging content for your readers. Feel free to experiment with different markdown and Pelican-specific options to see what best fits your style!</p>
+<p>Happy blogging with Pelican!</p>
+<div class="footnote">
+<hr>
+<ol>
+<li id="fn:1">
+<p>This is the footnote text.&#160;<a class="footnote-backref" href="#fnref:1" title="Jump back to footnote 1 in the text">&#8617;</a></p>
+</li>
+</ol>
+</div>
+  </div>
+
+  <footer class="post-footer">
+    <ul class="tags" aria-label="Tags">
+<li><a href="https://msull.github.io/tag/pelican.html">pelican</a></li><li><a href="https://msull.github.io/tag/markdown.html">markdown</a></li><li><a href="https://msull.github.io/tag/tutorial.html">tutorial</a></li>    </ul>
+
+    <nav class="post-nav" aria-label="More posts">
+<span></span><a rel="next" href="https://msull.github.io/basic-post-examples.html"><span>Newer →</span>Basic post examples</a>    </nav>
+  </footer>
+</article>
+  </main>
+
+  <footer class="site-footer">
+    <nav aria-label="Elsewhere">
+      <a href="https://github.com/msull/">GitHub</a>
+      <a href="https://www.linkedin.com/in/msullenberger/">LinkedIn</a>
+      <a href="https://msull.github.io/tags.html">Tags</a>
+      <a href="https://msull.github.io/archives.html">Archive</a>
+      <a href="https://msull.github.io/feeds/all.atom.xml">Feed</a>
+    </nav>
+  </footer>
+
+  <script src="https://msull.github.io/theme/site.js" defer></script>
+  <script data-goatcounter="https://msull.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</body>
+</html>

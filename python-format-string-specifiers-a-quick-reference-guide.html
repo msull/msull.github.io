@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Python Format String Specifiers - A Quick Reference Guide · Sully's Page</title>
+<meta name="description" content="Python Format String Specifiers: A Quick Reference Guide# Python provides multiple ways to format strings, with the most common methods being f-strings...">
+<meta name="author" content="Sully">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23b03d0c'/%3E%3Ctext x='16' y='23' font-family='system-ui,sans-serif' font-size='20' font-weight='700' text-anchor='middle' fill='white'%3ES%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="https://msull.github.io/theme/style.css">
+  <link rel="alternate" type="application/atom+xml" title="Sully's Page" href="https://msull.github.io/feeds/all.atom.xml">
+</head>
+<body>
+  <div class="site-band">
+    <header class="site-header">
+      <a class="site-title" href="https://msull.github.io/">Sully's Page</a>
+      <nav aria-label="Main">
+        <a href="https://msull.github.io/category/blog.html">Articles</a>
+        <a href="https://msull.github.io/category/snippets.html">Snippets</a>
+        <a href="https://msull.github.io/category/links.html">Links</a>
+        <a href="https://msull.github.io/pages/tools-and-toys.html">Tools</a>
+        <a href="https://msull.github.io/pages/about.html">About</a>
+      </nav>
+    </header>
+  </div>
+
+  <main>
+<article class="post">
+  <header class="post-header">
+    <p class="post-meta">
+      <time datetime="2025-03-12T12:00:00-07:00">March 12, 2025</time>
+      <a class="kind" href="https://msull.github.io/category/snippets.html">snippet</a>
+    </p>
+    <h1>Python Format String Specifiers - A Quick Reference Guide</h1>
+  </header>
+
+  <div class="prose">
+    <h1 id="python-format-string-specifiers-a-quick-reference-guide">Python Format String Specifiers: A Quick Reference Guide<a class="headerlink" href="#python-format-string-specifiers-a-quick-reference-guide" title="Permanent link">#</a></h1>
+<p>Python provides multiple ways to format strings, with the most common methods being <strong>f-strings</strong> (<code>f""</code>) and
+the <code>.format()</code> method.</p>
+<h2 id="1-floating-point-numbers">1. Floating-Point Numbers<a class="headerlink" href="#1-floating-point-numbers" title="Permanent link">#</a></h2>
+<h3 id="limit-to-2-decimal-places">Limit to 2 decimal places<a class="headerlink" href="#limit-to-2-decimal-places" title="Permanent link">#</a></h3>
+<div class="highlight"><span class="filename">Python</span><pre><span></span><code><span class="n">num</span> <span class="o">=</span> <span class="mf">12.34567</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">num</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>  <span class="c1"># 12.35</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;</span><span class="si">{:.2f}</span><span class="s2">&quot;</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">num</span><span class="p">))</span>  <span class="c1"># 12.35</span>
+</code></pre></div>
+<h3 id="fixed-width-with-padding-10-chars-right-aligned">Fixed width with padding (10 chars, right-aligned)<a class="headerlink" href="#fixed-width-with-padding-10-chars-right-aligned" title="Permanent link">#</a></h3>
+<div class="highlight"><span class="filename">Python</span><pre><span></span><code><span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">num</span><span class="si">:</span><span class="s2">10.2f</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>  <span class="c1"># &#39;     12.35&#39;</span>
+</code></pre></div>
+<h3 id="scientific-notation">Scientific notation<a class="headerlink" href="#scientific-notation" title="Permanent link">#</a></h3>
+<div class="highlight"><span class="filename">Python</span><pre><span></span><code><span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">num</span><span class="si">:</span><span class="s2">.2e</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>  <span class="c1"># 1.23e+01</span>
+</code></pre></div>
+<h2 id="2-integers">2. Integers<a class="headerlink" href="#2-integers" title="Permanent link">#</a></h2>
+<h3 id="basic-integer-formatting">Basic integer formatting<a class="headerlink" href="#basic-integer-formatting" title="Permanent link">#</a></h3>
+<div class="highlight"><span class="filename">Python</span><pre><span></span><code><span class="n">num</span> <span class="o">=</span> <span class="mi">42</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">num</span><span class="si">:</span><span class="s2">d</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>  <span class="c1"># 42</span>
+</code></pre></div>
+<h3 id="padding-with-spaces-width-5-right-aligned">Padding with spaces (width 5, right-aligned)<a class="headerlink" href="#padding-with-spaces-width-5-right-aligned" title="Permanent link">#</a></h3>
+<div class="highlight"><span class="filename">Python</span><pre><span></span><code><span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">num</span><span class="si">:</span><span class="s2">5d</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>  <span class="c1"># &#39;   42&#39;</span>
+</code></pre></div>
+<h3 id="padding-with-zeros-width-5-left-padded-with-zeros">Padding with zeros (width 5, left-padded with zeros)<a class="headerlink" href="#padding-with-zeros-width-5-left-padded-with-zeros" title="Permanent link">#</a></h3>
+<div class="highlight"><span class="filename">Python</span><pre><span></span><code><span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">num</span><span class="si">:</span><span class="s2">05d</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>  <span class="c1"># &#39;00042&#39;</span>
+</code></pre></div>
+<h3 id="binary-octal-hex-representations">Binary, Octal, Hex representations<a class="headerlink" href="#binary-octal-hex-representations" title="Permanent link">#</a></h3>
+<div class="highlight"><span class="filename">Python</span><pre><span></span><code><span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">num</span><span class="si">:</span><span class="s2">b</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>  <span class="c1"># Binary: 101010</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">num</span><span class="si">:</span><span class="s2">o</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>  <span class="c1"># Octal: 52</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">num</span><span class="si">:</span><span class="s2">x</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>  <span class="c1"># Hex lowercase: 2a</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">num</span><span class="si">:</span><span class="s2">X</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>  <span class="c1"># Hex uppercase: 2A</span>
+</code></pre></div>
+<h2 id="3-strings">3. Strings<a class="headerlink" href="#3-strings" title="Permanent link">#</a></h2>
+<h3 id="fixed-width-with-alignment">Fixed width with alignment<a class="headerlink" href="#fixed-width-with-alignment" title="Permanent link">#</a></h3>
+<div class="highlight"><span class="filename">Python</span><pre><span></span><code><span class="n">text</span> <span class="o">=</span> <span class="s2">&quot;Hi&quot;</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">text</span><span class="si">:</span><span class="s2">10</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>  <span class="c1"># &#39;Hi        &#39; (right-aligned)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">text</span><span class="si">:</span><span class="s2">&lt;10</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>  <span class="c1"># &#39;Hi        &#39; (left-aligned)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">text</span><span class="si">:</span><span class="s2">^10</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>  <span class="c1"># &#39;    Hi    &#39; (center-aligned)</span>
+</code></pre></div>
+<h2 id="4-percentages">4. Percentages<a class="headerlink" href="#4-percentages" title="Permanent link">#</a></h2>
+<h3 id="convert-to-percentage-multiplies-by-100-and-adds-sign">Convert to percentage (multiplies by 100 and adds % sign)<a class="headerlink" href="#convert-to-percentage-multiplies-by-100-and-adds-sign" title="Permanent link">#</a></h3>
+<div class="highlight"><span class="filename">Python</span><pre><span></span><code><span class="n">fraction</span> <span class="o">=</span> <span class="mf">0.1234</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">fraction</span><span class="si">:</span><span class="s2">.2%</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>  <span class="c1"># 12.34%</span>
+</code></pre></div>
+<h2 id="5-thousand-separator">5. Thousand Separator<a class="headerlink" href="#5-thousand-separator" title="Permanent link">#</a></h2>
+<h3 id="use-commas-to-format-large-numbers">Use commas to format large numbers<a class="headerlink" href="#use-commas-to-format-large-numbers" title="Permanent link">#</a></h3>
+<div class="highlight"><span class="filename">Python</span><pre><span></span><code><span class="n">big_num</span> <span class="o">=</span> <span class="mi">1234567890</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">big_num</span><span class="si">:</span><span class="s2">,</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>  <span class="c1"># 1,234,567,890</span>
+</code></pre></div>
+<h3 id="for-european-style-separators-dot-instead-of-comma">For European-style separators (dot instead of comma)<a class="headerlink" href="#for-european-style-separators-dot-instead-of-comma" title="Permanent link">#</a></h3>
+<div class="highlight"><span class="filename">Python</span><pre><span></span><code><span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">big_num</span><span class="si">:</span><span class="s2">_</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>  <span class="c1"># 1_234_567_890</span>
+</code></pre></div>
+<h2 id="format-specifiers-cheat-sheet">Format Specifiers Cheat Sheet<a class="headerlink" href="#format-specifiers-cheat-sheet" title="Permanent link">#</a></h2>
+<table>
+<thead>
+<tr>
+<th>Specifier</th>
+<th>Example</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>:.2f</code></td>
+<td><code>3.1415 → 3.14</code></td>
+<td>2 decimal places</td>
+</tr>
+<tr>
+<td><code>:5d</code></td>
+<td><code>42 → '   42'</code></td>
+<td>Right-align integer in 5 spaces</td>
+</tr>
+<tr>
+<td><code>:05d</code></td>
+<td><code>42 → '00042'</code></td>
+<td>Zero-padding for width 5</td>
+</tr>
+<tr>
+<td><code>:.2e</code></td>
+<td><code>12345 → 1.23e+04</code></td>
+<td>Scientific notation</td>
+</tr>
+<tr>
+<td><code>:b</code></td>
+<td><code>42 → '101010'</code></td>
+<td>Binary representation</td>
+</tr>
+<tr>
+<td><code>:o</code></td>
+<td><code>42 → '52'</code></td>
+<td>Octal representation</td>
+</tr>
+<tr>
+<td><code>:x</code></td>
+<td><code>42 → '2a'</code></td>
+<td>Hex lowercase</td>
+</tr>
+<tr>
+<td><code>:X</code></td>
+<td><code>42 → '2A'</code></td>
+<td>Hex uppercase</td>
+</tr>
+<tr>
+<td><code>:^10</code></td>
+<td><code>"Hi" → '    Hi    '</code></td>
+<td>Center align</td>
+</tr>
+<tr>
+<td><code>:&lt;10</code></td>
+<td><code>"Hi" → 'Hi        '</code></td>
+<td>Left align</td>
+</tr>
+<tr>
+<td><code>:&gt;10</code></td>
+<td><code>"Hi" → '        Hi'</code></td>
+<td>Right align</td>
+</tr>
+<tr>
+<td><code>:,</code></td>
+<td><code>1234567 → '1,234,567'</code></td>
+<td>Thousands separator</td>
+</tr>
+<tr>
+<td><code>:.2%</code></td>
+<td><code>0.1234 → '12.34%'</code></td>
+<td>Convert to percentage</td>
+</tr>
+</tbody>
+</table>
+  </div>
+
+  <footer class="post-footer">
+    <ul class="tags" aria-label="Tags">
+<li><a href="https://msull.github.io/tag/python.html">python</a></li><li><a href="https://msull.github.io/tag/guides.html">guides</a></li>    </ul>
+
+    <nav class="post-nav" aria-label="More posts">
+<a rel="prev" href="https://msull.github.io/editguru-sample-outputs.html"><span>← Older</span>EditGuru - Sample Outputs</a><a rel="next" href="https://msull.github.io/editguru-sample-outputs-2.html"><span>Newer →</span>EditGuru - Sample Outputs #2</a>    </nav>
+  </footer>
+</article>
+  </main>
+
+  <footer class="site-footer">
+    <nav aria-label="Elsewhere">
+      <a href="https://github.com/msull/">GitHub</a>
+      <a href="https://www.linkedin.com/in/msullenberger/">LinkedIn</a>
+      <a href="https://msull.github.io/tags.html">Tags</a>
+      <a href="https://msull.github.io/archives.html">Archive</a>
+      <a href="https://msull.github.io/feeds/all.atom.xml">Feed</a>
+    </nav>
+  </footer>
+
+  <script src="https://msull.github.io/theme/site.js" defer></script>
+  <script data-goatcounter="https://msull.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</body>
+</html>

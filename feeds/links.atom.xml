@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom"><title>Sully's Page - links</title><link href="https://msull.github.io/" rel="alternate"/><link href="https://msull.github.io/feeds/links.atom.xml" rel="self"/><id>https://msull.github.io/</id><updated>2025-02-03T09:23:00-08:00</updated><subtitle>Articles, code snippets and links.</subtitle><entry><title>Streamlit Audix Component</title><link href="https://msull.github.io/streamlit-audix-component.html" rel="alternate"/><published>2025-02-03T09:23:00-08:00</published><updated>2025-02-03T09:23:00-08:00</updated><author><name>Sully</name></author><id>tag:msull.github.io,2025-02-03:/streamlit-audix-component.html</id><content type="html">&lt;p&gt;Came across this nice looking audio component:&lt;/p&gt;
+&lt;p&gt;&lt;img alt="img" src="https://github.com/keli-wen/streamlit-advanced-audio/raw/master/assets/demo.gif"&gt;&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;a href="https://github.com/keli-wen/streamlit-advanced-audio"&gt;https://github.com/keli-wen/streamlit-advanced-audio&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://advanced-audio-example.streamlit.app/"&gt;https://advanced-audio-example.streamlit.app/&lt;/a&gt;&lt;/li&gt;
+&lt;/ul&gt;</content><category term="links"/><category term="streamlit"/></entry><entry><title>Streamlit Paste Button</title><link href="https://msull.github.io/streamlit-paste-button.html" rel="alternate"/><published>2025-01-06T15:04:00-08:00</published><updated>2025-01-06T15:04:00-08:00</updated><author><name>Sully</name></author><id>tag:msull.github.io,2025-01-06:/streamlit-paste-button.html</id><content type="html">&lt;p&gt;I was looking for a way to paste images directly into a Streamlit app and came across the "Streamlit Paste Button"
+component:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;a href="https://github.com/olucaslopes/streamlit-paste-button/"&gt;Github&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://paste-button.streamlit.app/"&gt;Demo Page&lt;/a&gt;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;This component proved easy to work with, and I was able to incorporate it into my app exactly as hoped.&lt;/p&gt;
+&lt;p&gt;&lt;img alt="image" src="https://msull.github.io/paste-button-example.png"&gt;&lt;/p&gt;</content><category term="links"/><category term="streamlit"/></entry><entry><title>Streamlit Scroll Navigation</title><link href="https://msull.github.io/streamlit-scroll-navigation.html" rel="alternate"/><published>2024-11-18T09:00:00-08:00</published><updated>2024-11-18T09:00:00-08:00</updated><author><name>Sully</name></author><id>tag:msull.github.io,2024-11-18:/streamlit-scroll-navigation.html</id><content type="html">&lt;p&gt;Nice Streamlit component for scrolling / tracking position on a page&lt;/p&gt;
+&lt;p&gt;&lt;a href="https://github.com/snpm/streamlit-scroll-navigation/"&gt;Github&lt;/a&gt;&lt;/p&gt;</content><category term="links"/><category term="streamlit"/></entry><entry><title>Streamlit Sortables</title><link href="https://msull.github.io/streamlit-sortables.html" rel="alternate"/><published>2024-11-14T15:05:00-08:00</published><updated>2024-11-14T15:05:00-08:00</updated><author><name>Sully</name></author><id>tag:msull.github.io,2024-11-14:/streamlit-sortables.html</id><content type="html">&lt;p&gt;Another interesting streamlit component, letting you sort / hide items in a list with a nice UI.&lt;/p&gt;
+&lt;p&gt;&lt;a href="https://github.com/ohtaman/streamlit-sortables"&gt;Github&lt;/a&gt;&lt;/p&gt;</content><category term="links"/><category term="streamlit"/></entry><entry><title>Streamlit Image Cropper</title><link href="https://msull.github.io/streamlit-image-cropper.html" rel="alternate"/><published>2024-11-14T12:00:00-08:00</published><updated>2024-11-14T12:00:00-08:00</updated><author><name>Sully</name></author><id>tag:msull.github.io,2024-11-14:/streamlit-image-cropper.html</id><content type="html">&lt;p&gt;Interesting Streamlit component I came across; could be useful next time I try to build software to automate the Dinghy
+score results.&lt;/p&gt;
+&lt;p&gt;&lt;a href="https://github.com/turner-anderson/streamlit-cropper"&gt;Github&lt;/a&gt;&lt;/p&gt;
+&lt;blockquote&gt;
+&lt;p&gt;A streamlit custom component for easy image cropping&lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;p&gt;&lt;img alt="img" src="https://github.com/turner-anderson/streamlit-cropper/raw/master/demo.gif"&gt;&lt;/p&gt;</content><category term="links"/><category term="streamlit"/></entry></feed>
